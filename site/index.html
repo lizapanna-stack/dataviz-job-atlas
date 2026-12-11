@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does visualization live? — an interactive atlas of job postings in Budapest and New York</title>
+<meta name="claude:search" content="An interactive network atlas of data-visualization job postings in Budapest and New York, joined by the visualization skills each documents. Zoom, filter by city, inclusion level and family, search, and open any posting to read its supporting evidence and verification status. Editorial network graph in condensed type with orange radial glyphs on warm paper.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<main id="stage" aria-label="Network of job postings and the visualization skills they document">
+  <svg id="map" role="img" aria-labelledby="map-title">
+    <title id="map-title">Where does visualization live? Job postings in Budapest and New York joined by the visualization skills documented for each.</title>
+    <defs id="defs"></defs>
+    <rect id="paper" x="0" y="0" width="100%" height="100%"></rect>
+    <g id="world">
+      <g id="strands"></g>
+      <g id="poster" aria-hidden="true"></g>
+    </g>
+    <g id="glyphs"></g>
+    <g id="labels" aria-hidden="true"></g>
+  </svg>
+  <div id="grain" aria-hidden="true"></div>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<aside id="inspector" aria-live="polite" hidden>
+  <button id="ins-close" class="x" type="button" aria-label="Close the record">×</button>
+  <div id="ins-body"></div>
+</aside>
+
+<div id="locator" hidden aria-hidden="true"><svg id="loc-svg"></svg></div>
+<div id="legend" class="ov" hidden aria-label="Legend"></div>
+<div id="about" class="ov" hidden></div>
+<div id="context" class="ov" hidden aria-live="polite"></div>
+
+<section id="key" hidden aria-label="Key, caveats and decisions awaiting review">
+  <button id="key-close" class="x" type="button" aria-label="Close the key">×</button>
+  <div id="key-body"></div>
+</section>
+
+<div id="results" role="listbox" hidden></div>
+
+<nav id="bar" aria-label="Explore">
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a posting, employer or skill" aria-label="Search postings, employers and skills" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+  </div>
+  <div class="grp" role="group" aria-label="City">
+    <span class="h">City</span>
+    <button type="button" data-city="all" class="on" aria-pressed="true">Both</button>
+    <button type="button" data-city="NYC" aria-pressed="false">New York</button>
+    <button type="button" data-city="Budapest" aria-pressed="false">Budapest</button>
+  </div>
+  <div class="grp" role="group" aria-label="Inclusion level">
+    <span class="h">Inclusion</span>
+    <button type="button" data-level="CORE" class="on" aria-pressed="true">Core</button>
+    <button type="button" data-level="RELATED" class="on" aria-pressed="true">Related</button>
+  </div>
+  <div class="grp" role="group" aria-label="Proposed professional family">
+    <span class="h">Family</span>
+    <span id="fams"></span>
+  </div>
+  <div class="grp" role="group" aria-label="Posting size">
+    <span class="h">Size</span>
+    <button type="button" data-size="uniform" class="on" aria-pressed="true">Uniform</button>
+    <button type="button" data-size="documented" aria-pressed="false" title="Size by how many skills were documented for the posting: a measure of documentation, not of demand">Documented</button>
+  </div>
+  <div class="grp tools">
+    <button type="button" id="btn-key" aria-expanded="false">Key &amp; caveats</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div id="status" aria-live="polite"></div>
+</nav>
+
+<script src="vendor/d3.min.js"></script>
+<script src="data/atlas-data.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

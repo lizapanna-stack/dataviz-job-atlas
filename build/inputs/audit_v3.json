@@ -1,0 +1,29 @@
+{
+  "audit": "Atlas v3 research QA, 2026-11-30. Model-assisted re-reading of the original evidence under strict Option A. No item here is a human decision.",
+  "rule": "Strict Option A: a posting is eligible only if a duty statement shows the job producing a visualization (chart, map, dashboard, graphic, data visualization or a visual artefact built from data). The deliverable of the duty must be the visual artefact itself. Using a visualization tool, a requirement or familiarity, consuming dashboards, or a duty whose deliverable is something else (narratives, analyses, UI patterns) is not enough: such cases are HOLD.",
+  "changes": {
+    "BUD-P4-08": {
+      "from": "RELATED/IVD", "to": "HOLD",
+      "reason": "The only evidence is a hand-recorded, truncated excerpt ('Design patterns that accommodate … large-scale data visualization'); the verbatim page was not preserved. The duty designs product UI patterns that accommodate visualization. It does not show the designer producing visualizations, and the chart libraries appear only as 'you might also have'. The Phase-4 record already flagged it for human review (product-UX flavour), and the rev3 decision sheet left it pending. Treated like NYC-P4-05 and BUD-P4-H1, the other product-design records whose duties cannot be read in full: HOLD until the page is read and a person decides."
+    },
+    "GH:thenewyorktimes:4739489005": {
+      "from": "RELATED/DAI", "to": "HOLD",
+      "reason": "Preserved description re-read in full. The one duty that mentions visualization is 'Build holistic narratives from large, integrated data sets using data visualization and analytics platforms': the deliverable is narratives, and the platforms are the means. Every other visualization mention is a requirement ('Experience with data visualization (e.g., Tableau, DOMO, and Chartio)'). Producing a visualization is therefore not demonstrated. rev3 had CORE/BIR (auto-classifier, medium confidence, human_review_required = yes); the focus review (focus_review_43) downgraded it to PROVISIONAL_RELATED; atlas v1 kept RELATED. None of these was a human decision. HOLD under the strict rule."
+    }
+  },
+  "evidence_corrections": {
+    "SOC:810408:external": {
+      "field": "evidence",
+      "old": "Proficiency in data analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user journey mapping tools, and presentation design.",
+      "new": "Collect, analyze, and visualize quantitative and qualitative data to identify trends, draw actionable insights, and develop detailed, data-driven project plans.",
+      "reason": "Atlas v1 displayed a requirement sentence as the inclusion evidence, although its own rule cited the duty. The duty sentence is now quoted. Classification unchanged (RELATED): visualizing data is one stated duty."
+    }
+  },
+  "needs_human_approval": {
+    "SOC:795895:external": "Kept RELATED. 'Developing tools (e.g., dashboards) …' and 'tools related to … genomics data visualization': the visual artefact is an example inside a tool-building duty. Borderline.",
+    "SOC:805838:external": "Kept RELATED. 'Use ArcGIS Online and ArcGIS Pro to support mapping, spatial analysis, and visualization needs' under the heading 'Support GIS Analysis and Mapping'. This reads as producing maps, but the wording is supportive. Borderline.",
+    "GH:thenewyorktimes:4750339005": "Kept RELATED. The duty translates environmental data into immersive experiences (a visual artefact built from data). It is a temporary R&D role, and the primary output is prototypes. Borderline.",
+    "GH:thenewyorktimes:4728037005": "Kept CORE under the title rule ('Graphics'). The only evidence is a programme-description question ('Do you know how to write code to analyze data and produce visualizations?'); there are no itemised duties. Medium confidence.",
+    "SOC:801175:external": "Kept RELATED. Visualization appears in the role summary ('create data visualizations'), and the geography is still pending (no street address)."
+  }
+}
