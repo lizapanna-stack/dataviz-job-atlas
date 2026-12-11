@@ -1,9 +1,17 @@
-# Where does visualization live? — interactive atlas, v3
+# Data Visualization Jobs — Budapest & New York
 
-An interactive version of the job–skill composition: 47 job postings in Budapest and New York,
-25 visualization skills and 180 documented mentions. Eleven more postings are held for review and
-listed but not drawn. v3 is an editorial refinement and research-QA pass on v2: the visual identity
-is unchanged.
+**Research, concept & visualization by Liza Panna Sas · 2026**
+
+An interactive atlas of 48 job advertisements from Budapest and New York whose responsibilities show
+the job producing data visualizations, joined by the 25 visualization skills they document (181 links).
+
+**Publication state (30 November 2026):** every record was validated under the strict inclusion rule.
+- The research archive, validation table, decision sheet and publication dataset are in `research/` (start with `research/README.md`).
+- The public site shows only the published records.
+- `build/publish.py` builds `site/data/` from the validated dataset.
+
+The sections below describe the earlier v3 build and are kept for the record. Its figures (47 postings,
+11 held) predate the validation.
 
 ## Open it
 

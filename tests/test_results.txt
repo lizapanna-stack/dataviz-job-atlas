@@ -1,52 +1,71 @@
-PASS 1920: 47 postings, 25 skills drawn  [{'jobs': 47, 'skills': 25, 'strands': 180, 'txt': 137, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1920, 1920]}]
-PASS 1920: 180 strands: 137 full text, 39 recorded, 4 preferred
+PASS 1920: 48 postings, 25 skills drawn  [{'jobs': 48, 'skills': 25, 'strands': 181, 'txt': 138, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1920, 1920]}]
+PASS 1920: 181 strands: 138 full text, 39 recorded, 4 preferred
 PASS 1920: fonts load from disk
 PASS 1920: control bar fits without horizontal overflow  [[1920, 1920]]
-PASS 1920: every strand is a documented mention and every mention is drawn  [180/180]
-PASS 1920: held records are not on the map
-PASS 1920: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story', 's:p_spatial']]
-PASS 1920: overview names the three largest skills  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story', 's:p_spatial']]
+PASS 1920: every strand is a documented mention and every mention is drawn  [181/181]
+PASS 1920: archived (held / excluded) records are not on the map or in the data
+PASS 1920: published set matches the validation outcomes  [48]
+PASS 1920: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:webfront', 's:p_story', 's:p_spatial']]
+PASS 1920: overview names the three largest skills  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:webfront', 's:p_story', 's:p_spatial']]
 PASS 1920: overview labels: no collisions, clipping, panels or poster text underneath  [{'pairs': [], 'clip': [], 'onui': [], 'onposter': [], 'small': []}]
 PASS 1920: no reading text below 12 px (11 px for small capitals)  [[]]
 PASS 1920: poster notes stay on screen and clear of each other and the overlays  [{'bad': [], 'off': []}]
 PASS 1920: legend and sample note are shown at overview, side by side  [[True, True, True]]
 PASS 1920: every node has a hit area of at least 16 px radius  [16]
-PASS 1920: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1920: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 5, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1920:   ×1.8 without a selection shows no posting titles  [[]]
-PASS 1920: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1920: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 6, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1920:   ×2.6 without a selection shows no posting titles  [[]]
-PASS 1920: zoom ×2.6 at (850,160): legible, no collisions or clipping  [{'n': 14, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1920: zoom ×2.6 at (850,160): legible, no collisions or clipping  [{'n': 13, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1920:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1920: zoom ×3.6 at (1200,780): legible, no collisions or clipping  [{'n': 8, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1920:   ×3.6: a limited set of posting titles (≤ 14)  [7]
 PASS 1920: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 18, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1920:   ×5: a limited set of posting titles (≤ 14)  [13]
 PASS 1920: selected posting is labelled and highlighted
-PASS 1920: other titles shown belong to its connections (≤ 9)  [9]
+PASS 1920: other titles shown belong to its connections (≤ 9)  [5]
 PASS 1920: labels clear of the open record  [[]]
 PASS 1920: Esc closes the record
 PASS 1920: Budapest filter → 9 postings  [9]
 PASS 1920: context note: subset size, what the figures mean, Budapest evidence caveat  [BUDAPEST ONLY
-9 of 47 postings shown
+9 of 48 postings shown
 
-Tall figures beside skills count these 9; the whole-sample figure follows in small type. Positions never change. Links sho]
-PASS 1920: skill figures count the filtered postings, with the whole-sample figure beside  [[['s:p_dash', '7', ' of 29'], ['s:powerbi', '7', ' of 26'], ['s:tableau', '3', ' of 19'], ['s:webfront', '1', ' of 9'], ['s:p_info', '1', ' of 8'], ['s:p_interactive', '1', ' of 7']]]
-PASS 1920: dial ticks of hidden postings are dimmed  [156]
-PASS 1920: poster figures are marked as whole-sample while filtered
+A skill's record counts these 9 postings next to the whole sample. 24 links: 0 from saved descriptions, 24 from recorded l]
+PASS 1920: skill labels on the map carry names only (no counts)  [['Dashboard development', 'Power BI', 'Tableau', 'JavaScript / HTML / CSS', 'Information design / infographics', 'Interactive graphics']]
+PASS 1920: a skill's record counts the filtered postings and the full sample  [of the 9 postings shown (Budapest only) — 26 of 48 postings in the full sample]
+PASS 1920: dial ticks of hidden postings are dimmed  [157]
+PASS 1920: no names for network shapes on the poster (only the unconnected-posting note)
 PASS 1920: filters never move a node
-PASS 1920: New York filter  [38]
+PASS 1920: New York filter  [39]
 PASS 1920: Core only  [23]
-PASS 1920: Related only  [24]
-PASS 1920: family BIR only → 25  [25]
-PASS 1920: family DAI only → 6  [6]
-PASS 1920: family EDV only → 11  [11]
-PASS 1920: family IVD only → 5  [5]
+PASS 1920: Related only  [25]
+PASS 1920: choosing the active option again returns to all  [48]
+PASS 1920: role type BIR only → 26  [26]
+PASS 1920: role type DAI only → 6  [6]
+PASS 1920: role type EDV only → 11  [11]
+PASS 1920: role type IVD only → 5  [5]
 PASS 1920: all filters restored
+PASS 1920: Salary disclosed → 29 postings, all New York, with the coverage caveat  [29]
+PASS 1920: choosing Salary disclosed again returns to all
+PASS 1920: Back retraces job → skill → job, then Close clears the trail  [{'hidden0': True, 'ok': True, 'left': 0, 'after': 0}]
 PASS 1920: search: a posting hidden by a filter clears the filter and opens
 PASS 1920: search finds a skill
-PASS 1920: search also finds held records
+PASS 1920: skill card states the count with its denominator and the city split  [SKILL · BI TOOL
+Power BI
+26
+of 48 postings in this sample
+
+Cities: New York 19 · Budapest 7
+
+Role types: Dashboards 23 · Analysis 3
+
+It links two role types in ]
+PASS 1920: posting trace runs about a second and restores every line  [{'started': True, 'ms': 991.7000000476837, 'settled': 0, 'afterFilter': {'running': False, 'broken': 0}}]
+PASS 1920: a filter during motion settles at once  [{'running': False, 'broken': 0}]
+PASS 1920: every weak closest-role tie is named in the record  [{'weak': 28, 'tagged': 28}]
+PASS 1920: search does not surface records outside the published atlas
 PASS 1920: search reports no match
-PASS 1920: key lists decisions awaiting a person and the held records
+PASS 1920: About the data: credit, inclusion rule and method; no review lists
 PASS 1920: uniform size by default; 'Documented' rescales  [('16.6', '33.95555777296882')]
 PASS 1920: keyboard: Enter opens the focused node and moves focus to the record
 PASS 1920: Esc returns focus to the node
@@ -57,72 +76,87 @@ PASS 1920: wheel zooms
 PASS 1920: drag pans
 PASS 1920: reset restores the full composition
 PASS 1920: no console errors or warnings  [[]]
-PASS 1440: 47 postings, 25 skills drawn  [{'jobs': 47, 'skills': 25, 'strands': 180, 'txt': 137, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1440, 1440]}]
-PASS 1440: 180 strands: 137 full text, 39 recorded, 4 preferred
+PASS 1440: 48 postings, 25 skills drawn  [{'jobs': 48, 'skills': 25, 'strands': 181, 'txt': 138, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1440, 1440]}]
+PASS 1440: 181 strands: 138 full text, 39 recorded, 4 preferred
 PASS 1440: fonts load from disk
 PASS 1440: control bar fits without horizontal overflow  [[1440, 1440]]
-PASS 1440: every strand is a documented mention and every mention is drawn  [180/180]
-PASS 1440: held records are not on the map
-PASS 1440: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story']]
-PASS 1440: overview names the three largest skills  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story']]
+PASS 1440: every strand is a documented mention and every mention is drawn  [181/181]
+PASS 1440: archived (held / excluded) records are not on the map or in the data
+PASS 1440: published set matches the validation outcomes  [48]
+PASS 1440: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:webfront', 's:p_story']]
+PASS 1440: overview names the three largest skills  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:webfront', 's:p_story']]
 PASS 1440: overview labels: no collisions, clipping, panels or poster text underneath  [{'pairs': [], 'clip': [], 'onui': [], 'onposter': [], 'small': []}]
 PASS 1440: no reading text below 12 px (11 px for small capitals)  [[]]
 PASS 1440: poster notes stay on screen and clear of each other and the overlays  [{'bad': [], 'off': []}]
 PASS 1440: legend and sample note are shown at overview, side by side  [[True, True, True]]
 PASS 1440: every node has a hit area of at least 16 px radius  [16.0]
-PASS 1440: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1440: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 5, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1440:   ×1.8 without a selection shows no posting titles  [[]]
-PASS 1440: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1440: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 6, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1440:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1440: zoom ×2.6 at (850,160): legible, no collisions or clipping  [{'n': 13, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1440:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1440: zoom ×3.6 at (1200,780): legible, no collisions or clipping  [{'n': 8, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1440:   ×3.6: a limited set of posting titles (≤ 14)  [7]
-PASS 1440: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 17, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
-PASS 1440:   ×5: a limited set of posting titles (≤ 14)  [12]
+PASS 1440: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 16, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1440:   ×5: a limited set of posting titles (≤ 14)  [11]
 PASS 1440: selected posting is labelled and highlighted
-PASS 1440: other titles shown belong to its connections (≤ 9)  [7]
+PASS 1440: other titles shown belong to its connections (≤ 9)  [4]
 PASS 1440: labels clear of the open record  [[]]
-PASS 1440: record reads: title → why → evidence → status → skills → connections → provenance → full text  [{'title': 23, 'why': 101, 'lead': 117, 'quote': 266, 'status': 636, 'skills': 801, 'conn': 1025, 'prov': 1959, 'full': 1981, 'qsize': 18, 'opened': 0}]
+PASS 1440: record reads: title → why → evidence → status → skills → closest roles → source → full text  [{'title': 23, 'why': 117, 'lead': 133, 'quote': 287, 'status': 642, 'skills': 1059, 'conn': 1319, 'prov': 2503, 'full': 2521, 'qsize': 18, 'opened': 0}]
 PASS 1440: evidence quote is prominently typeset (≥ 18 px); technical detail starts collapsed  [18]
-PASS 1440: record states it is a research proposal not validated by a person
+PASS 1440: record reads as a finished record: level, open status at capture, no review-workflow wording
 PASS 1440: evidence opens in the preserved description, passage marked  [{'open': True, 'inc': 2, 'len': 4503}]
-PASS 1440: every connected role is listed  [35/35]
+PASS 1440: every posting sharing a skill is listed under the closest roles  [36/36]
 PASS 1440: skill chip opens the skill
 PASS 1440: Budapest record marks evidence as recorded, not quoted
-PASS 1440: held record (audit change) explains the change and asks for human approval  [HELD FOR REVIEW · NOT ON THE MAP
-Analyst, Measurement & Insights
+PASS 1440: reclassified record shows its validated duty evidence  [NEW YORK · PRIVATE EMPLOYER
+Manager of Information Governance, Legal Operations
 
-The New York Times — New York
-
-WHY IT IS HELD
-
-Held: t]
-PASS 1440: borderline inclusion is flagged for human approval
+The New York Times — New York City (bor]
+PASS 1440: formerly borderline record shows no review-workflow wording
 PASS 1440: corrected evidence shows the duty, not the requirement
 PASS 1440: Esc closes the record
 PASS 1440: Budapest filter → 9 postings  [9]
 PASS 1440: context note: subset size, what the figures mean, Budapest evidence caveat  [BUDAPEST ONLY
-9 of 47 postings shown
+9 of 48 postings shown
 
-Tall figures beside skills count these 9; the whole-sample figure follows in small type. Positions never change. Links sho]
-PASS 1440: skill figures count the filtered postings, with the whole-sample figure beside  [[['s:p_dash', '7', ' of 29'], ['s:powerbi', '7', ' of 26'], ['s:tableau', '3', ' of 19'], ['s:p_info', '1', ' of 8']]]
-PASS 1440: dial ticks of hidden postings are dimmed  [156]
-PASS 1440: poster figures are marked as whole-sample while filtered
+A skill's record counts these 9 postings next to the whole sample. 24 links: 0 from saved descriptions, 24 from recorded l]
+PASS 1440: skill labels on the map carry names only (no counts)  [['Dashboard development', 'Power BI', 'Tableau', 'JavaScript / HTML / CSS', 'Information design / infographics']]
+PASS 1440: a skill's record counts the filtered postings and the full sample  [of the 9 postings shown (Budapest only) — 26 of 48 postings in the full sample]
+PASS 1440: dial ticks of hidden postings are dimmed  [157]
+PASS 1440: no names for network shapes on the poster (only the unconnected-posting note)
 PASS 1440: filters never move a node
-PASS 1440: New York filter  [38]
+PASS 1440: New York filter  [39]
 PASS 1440: Core only  [23]
-PASS 1440: Related only  [24]
-PASS 1440: family BIR only → 25  [25]
-PASS 1440: family DAI only → 6  [6]
-PASS 1440: family EDV only → 11  [11]
-PASS 1440: family IVD only → 5  [5]
+PASS 1440: Related only  [25]
+PASS 1440: choosing the active option again returns to all  [48]
+PASS 1440: role type BIR only → 26  [26]
+PASS 1440: role type DAI only → 6  [6]
+PASS 1440: role type EDV only → 11  [11]
+PASS 1440: role type IVD only → 5  [5]
 PASS 1440: all filters restored
+PASS 1440: Salary disclosed → 29 postings, all New York, with the coverage caveat  [29]
+PASS 1440: choosing Salary disclosed again returns to all
+PASS 1440: Back retraces job → skill → job, then Close clears the trail  [{'hidden0': True, 'ok': True, 'left': 0, 'after': 0}]
 PASS 1440: search: a posting hidden by a filter clears the filter and opens
 PASS 1440: search finds a skill
-PASS 1440: search also finds held records
+PASS 1440: skill card states the count with its denominator and the city split  [SKILL · BI TOOL
+Power BI
+26
+of 48 postings in this sample
+
+Cities: New York 19 · Budapest 7
+
+Role types: Dashboards 23 · Analysis 3
+
+It links two role types in ]
+PASS 1440: posting trace runs about a second and restores every line  [{'started': True, 'ms': 988.4000000953674, 'settled': 0, 'afterFilter': {'running': False, 'broken': 0}}]
+PASS 1440: a filter during motion settles at once  [{'running': False, 'broken': 0}]
+PASS 1440: every weak closest-role tie is named in the record  [{'weak': 28, 'tagged': 28}]
+PASS 1440: search does not surface records outside the published atlas
 PASS 1440: search reports no match
-PASS 1440: key lists decisions awaiting a person and the held records
+PASS 1440: About the data: credit, inclusion rule and method; no review lists
 PASS 1440: uniform size by default; 'Documented' rescales  [('16.6', '33.95555777296882')]
 PASS 1440: keyboard: Enter opens the focused node and moves focus to the record
 PASS 1440: Esc returns focus to the node
@@ -133,55 +167,74 @@ PASS 1440: wheel zooms
 PASS 1440: drag pans
 PASS 1440: reset restores the full composition
 PASS 1440: no console errors or warnings  [[]]
-PASS 1280: 47 postings, 25 skills drawn  [{'jobs': 47, 'skills': 25, 'strands': 180, 'txt': 137, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1280, 1280]}]
-PASS 1280: 180 strands: 137 full text, 39 recorded, 4 preferred
+PASS 1280: 48 postings, 25 skills drawn  [{'jobs': 48, 'skills': 25, 'strands': 181, 'txt': 138, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1280, 1280]}]
+PASS 1280: 181 strands: 138 full text, 39 recorded, 4 preferred
 PASS 1280: fonts load from disk
 PASS 1280: control bar fits without horizontal overflow  [[1280, 1280]]
-PASS 1280: every strand is a documented mention and every mention is drawn  [180/180]
-PASS 1280: held records are not on the map
+PASS 1280: every strand is a documented mention and every mention is drawn  [181/181]
+PASS 1280: archived (held / excluded) records are not on the map or in the data
+PASS 1280: published set matches the validation outcomes  [48]
 PASS 1280: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story']]
 PASS 1280: overview names the three largest skills  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:p_story']]
 PASS 1280: overview labels: no collisions, clipping, panels or poster text underneath  [{'pairs': [], 'clip': [], 'onui': [], 'onposter': [], 'small': []}]
 PASS 1280: no reading text below 12 px (11 px for small capitals)  [[]]
 PASS 1280: poster notes stay on screen and clear of each other and the overlays  [{'bad': [], 'off': []}]
 PASS 1280: legend and sample note are shown at overview, side by side  [[True, True, True]]
-PASS 1280: every node has a hit area of at least 16 px radius  [16.0]
-PASS 1280: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1280: every node has a hit area of at least 16 px radius  [16]
+PASS 1280: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 5, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1280:   ×1.8 without a selection shows no posting titles  [[]]
-PASS 1280: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1280: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 6, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1280:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1280: zoom ×2.6 at (850,160): legible, no collisions or clipping  [{'n': 13, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1280:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1280: zoom ×3.6 at (1200,780): legible, no collisions or clipping  [{'n': 8, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1280:   ×3.6: a limited set of posting titles (≤ 14)  [7]
-PASS 1280: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 18, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
-PASS 1280:   ×5: a limited set of posting titles (≤ 14)  [13]
+PASS 1280: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 16, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1280:   ×5: a limited set of posting titles (≤ 14)  [11]
 PASS 1280: selected posting is labelled and highlighted
-PASS 1280: other titles shown belong to its connections (≤ 9)  [6]
+PASS 1280: other titles shown belong to its connections (≤ 9)  [4]
 PASS 1280: labels clear of the open record  [[]]
 PASS 1280: Esc closes the record
 PASS 1280: Budapest filter → 9 postings  [9]
 PASS 1280: context note: subset size, what the figures mean, Budapest evidence caveat  [BUDAPEST ONLY
-9 of 47 postings shown
+9 of 48 postings shown
 
-Tall figures beside skills count these 9; the whole-sample figure follows in small type. Positions never change. Links sho]
-PASS 1280: skill figures count the filtered postings, with the whole-sample figure beside  [[['s:p_dash', '7', ' of 29'], ['s:powerbi', '7', ' of 26'], ['s:tableau', '3', ' of 19'], ['s:p_info', '1', ' of 8']]]
-PASS 1280: dial ticks of hidden postings are dimmed  [156]
-PASS 1280: poster figures are marked as whole-sample while filtered
+A skill's record counts these 9 postings next to the whole sample. 24 links: 0 from saved descriptions, 24 from recorded l]
+PASS 1280: skill labels on the map carry names only (no counts)  [['Dashboard development', 'Power BI', 'Tableau', 'JavaScript / HTML / CSS', 'Information design / infographics']]
+PASS 1280: a skill's record counts the filtered postings and the full sample  [of the 9 postings shown (Budapest only) — 26 of 48 postings in the full sample]
+PASS 1280: dial ticks of hidden postings are dimmed  [157]
+PASS 1280: no names for network shapes on the poster (only the unconnected-posting note)
 PASS 1280: filters never move a node
-PASS 1280: New York filter  [38]
+PASS 1280: New York filter  [39]
 PASS 1280: Core only  [23]
-PASS 1280: Related only  [24]
-PASS 1280: family BIR only → 25  [25]
-PASS 1280: family DAI only → 6  [6]
-PASS 1280: family EDV only → 11  [11]
-PASS 1280: family IVD only → 5  [5]
+PASS 1280: Related only  [25]
+PASS 1280: choosing the active option again returns to all  [48]
+PASS 1280: role type BIR only → 26  [26]
+PASS 1280: role type DAI only → 6  [6]
+PASS 1280: role type EDV only → 11  [11]
+PASS 1280: role type IVD only → 5  [5]
 PASS 1280: all filters restored
+PASS 1280: Salary disclosed → 29 postings, all New York, with the coverage caveat  [29]
+PASS 1280: choosing Salary disclosed again returns to all
+PASS 1280: Back retraces job → skill → job, then Close clears the trail  [{'hidden0': True, 'ok': True, 'left': 0, 'after': 0}]
 PASS 1280: search: a posting hidden by a filter clears the filter and opens
 PASS 1280: search finds a skill
-PASS 1280: search also finds held records
+PASS 1280: skill card states the count with its denominator and the city split  [SKILL · BI TOOL
+Power BI
+26
+of 48 postings in this sample
+
+Cities: New York 19 · Budapest 7
+
+Role types: Dashboards 23 · Analysis 3
+
+It links two role types in ]
+PASS 1280: posting trace runs about a second and restores every line  [{'started': True, 'ms': 995.6000001430511, 'settled': 0, 'afterFilter': {'running': False, 'broken': 0}}]
+PASS 1280: a filter during motion settles at once  [{'running': False, 'broken': 0}]
+PASS 1280: every weak closest-role tie is named in the record  [{'weak': 28, 'tagged': 28}]
+PASS 1280: search does not surface records outside the published atlas
 PASS 1280: search reports no match
-PASS 1280: key lists decisions awaiting a person and the held records
+PASS 1280: About the data: credit, inclusion rule and method; no review lists
 PASS 1280: uniform size by default; 'Documented' rescales  [('16.6', '33.95555777296882')]
 PASS 1280: keyboard: Enter opens the focused node and moves focus to the record
 PASS 1280: Esc returns focus to the node
@@ -192,53 +245,72 @@ PASS 1280: wheel zooms
 PASS 1280: drag pans
 PASS 1280: reset restores the full composition
 PASS 1280: no console errors or warnings  [[]]
-PASS 1024: 47 postings, 25 skills drawn  [{'jobs': 47, 'skills': 25, 'strands': 180, 'txt': 137, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1024, 1024]}]
-PASS 1024: 180 strands: 137 full text, 39 recorded, 4 preferred
+PASS 1024: 48 postings, 25 skills drawn  [{'jobs': 48, 'skills': 25, 'strands': 181, 'txt': 138, 'rec': 39, 'pref': 4, 'fonts': 'Six Caps,Spectral,Spectral,Spectral,Spectral', 'bar': [1024, 1024]}]
+PASS 1024: 181 strands: 138 full text, 39 recorded, 4 preferred
 PASS 1024: fonts load from disk
 PASS 1024: control bar fits without horizontal overflow  [[1024, 1024]]
-PASS 1024: every strand is a documented mention and every mention is drawn  [180/180]
-PASS 1024: held records are not on the map
-PASS 1024: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:gis', 's:p_maps', 's:webfront', 's:p_story']]
+PASS 1024: every strand is a documented mention and every mention is drawn  [181/181]
+PASS 1024: archived (held / excluded) records are not on the map or in the data
+PASS 1024: published set matches the validation outcomes  [48]
+PASS 1024: overview is quiet: no posting titles, ≤ 10 skill labels  [['s:p_dash', 's:powerbi', 's:tableau', 's:gis', 's:p_maps', 's:webfront', 's:p_story']]
 PASS 1024: overview labels: no collisions, clipping, panels or poster text underneath  [{'pairs': [], 'clip': [], 'onui': [], 'onposter': [], 'small': []}]
 PASS 1024: no reading text below 12 px (11 px for small capitals)  [[]]
 PASS 1024: poster notes stay on screen and clear of each other and the overlays  [{'bad': [], 'off': []}]
-PASS 1024: every node has a hit area of at least 16 px radius  [16]
-PASS 1024: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1024: every node has a hit area of at least 16 px radius  [16.0]
+PASS 1024: zoom ×1.8 at (700,700): legible, no collisions or clipping  [{'n': 5, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1024:   ×1.8 without a selection shows no posting titles  [[]]
-PASS 1024: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 8, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1024: zoom ×2.6 at (600,790): legible, no collisions or clipping  [{'n': 7, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1024:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1024: zoom ×2.6 at (850,160): legible, no collisions or clipping  [{'n': 13, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1024:   ×2.6 without a selection shows no posting titles  [[]]
 PASS 1024: zoom ×3.6 at (1200,780): legible, no collisions or clipping  [{'n': 8, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
 PASS 1024:   ×3.6: a limited set of posting titles (≤ 14)  [7]
-PASS 1024: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 16, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
-PASS 1024:   ×5: a limited set of posting titles (≤ 14)  [10]
+PASS 1024: zoom ×5 at (600,790): legible, no collisions or clipping  [{'n': 15, 'pairs': [], 'clip': [], 'onui': [], 'onposter': []}]
+PASS 1024:   ×5: a limited set of posting titles (≤ 14)  [9]
 PASS 1024: selected posting is labelled and highlighted
-PASS 1024: other titles shown belong to its connections (≤ 9)  [4]
+PASS 1024: other titles shown belong to its connections (≤ 9)  [2]
 PASS 1024: labels clear of the open record  [[]]
 PASS 1024: Esc closes the record
 PASS 1024: Budapest filter → 9 postings  [9]
 PASS 1024: context note: subset size, what the figures mean, Budapest evidence caveat  [BUDAPEST ONLY
-9 of 47 postings shown
+9 of 48 postings shown
 
-Tall figures beside skills count these 9; the whole-sample figure follows in small type. Positions never change. Links sho]
-PASS 1024: skill figures count the filtered postings, with the whole-sample figure beside  [[['s:p_dash', '7', ' of 29'], ['s:powerbi', '7', ' of 26'], ['s:tableau', '3', ' of 19'], ['s:webfront', '1', ' of 9'], ['s:p_info', '1', ' of 8']]]
-PASS 1024: dial ticks of hidden postings are dimmed  [156]
-PASS 1024: poster figures are marked as whole-sample while filtered
+A skill's record counts these 9 postings next to the whole sample. 24 links: 0 from saved descriptions, 24 from recorded l]
+PASS 1024: skill labels on the map carry names only (no counts)  [['Dashboard development', 'Power BI', 'Tableau', 'JavaScript / HTML / CSS', 'Information design / infographics']]
+PASS 1024: a skill's record counts the filtered postings and the full sample  [of the 9 postings shown (Budapest only) — 26 of 48 postings in the full sample]
+PASS 1024: dial ticks of hidden postings are dimmed  [157]
+PASS 1024: no names for network shapes on the poster (only the unconnected-posting note)
 PASS 1024: filters never move a node
-PASS 1024: New York filter  [38]
+PASS 1024: New York filter  [39]
 PASS 1024: Core only  [23]
-PASS 1024: Related only  [24]
-PASS 1024: family BIR only → 25  [25]
-PASS 1024: family DAI only → 6  [6]
-PASS 1024: family EDV only → 11  [11]
-PASS 1024: family IVD only → 5  [5]
+PASS 1024: Related only  [25]
+PASS 1024: choosing the active option again returns to all  [48]
+PASS 1024: role type BIR only → 26  [26]
+PASS 1024: role type DAI only → 6  [6]
+PASS 1024: role type EDV only → 11  [11]
+PASS 1024: role type IVD only → 5  [5]
 PASS 1024: all filters restored
+PASS 1024: Salary disclosed → 29 postings, all New York, with the coverage caveat  [29]
+PASS 1024: choosing Salary disclosed again returns to all
+PASS 1024: Back retraces job → skill → job, then Close clears the trail  [{'hidden0': True, 'ok': True, 'left': 0, 'after': 0}]
 PASS 1024: search: a posting hidden by a filter clears the filter and opens
 PASS 1024: search finds a skill
-PASS 1024: search also finds held records
+PASS 1024: skill card states the count with its denominator and the city split  [SKILL · BI TOOL
+Power BI
+26
+of 48 postings in this sample
+
+Cities: New York 19 · Budapest 7
+
+Role types: Dashboards 23 · Analysis 3
+
+It links two role types in ]
+PASS 1024: posting trace runs about a second and restores every line  [{'started': True, 'ms': 1001.3999998569489, 'settled': 0, 'afterFilter': {'running': False, 'broken': 0}}]
+PASS 1024: a filter during motion settles at once  [{'running': False, 'broken': 0}]
+PASS 1024: every weak closest-role tie is named in the record  [{'weak': 28, 'tagged': 28}]
+PASS 1024: search does not surface records outside the published atlas
 PASS 1024: search reports no match
-PASS 1024: key lists decisions awaiting a person and the held records
+PASS 1024: About the data: credit, inclusion rule and method; no review lists
 PASS 1024: uniform size by default; 'Documented' rescales  [('16.6', '33.95555777296882')]
 PASS 1024: keyboard: Enter opens the focused node and moves focus to the record
 PASS 1024: Esc returns focus to the node
@@ -250,8 +322,8 @@ PASS 1024: drag pans
 PASS 1024: reset restores the full composition
 PASS 1024: no console errors or warnings  [[]]
 PASS 820: bar wraps without overflow  [[820, 820]]
-PASS 820: record becomes a bottom sheet, map stays visible above  [[0, 820, 820, 261]]
+PASS 820: record becomes a bottom sheet, map stays visible above  [[0, 820, 820, 254.703125]]
 PASS 820: no reading text below 12 px  [[]]
 PASS deep link #job=… opens that record
 
-236 passed, 0 failed
+276 passed, 0 failed

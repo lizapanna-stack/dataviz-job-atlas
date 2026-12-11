@@ -3,20 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where does visualization live? — an interactive atlas of job postings in Budapest and New York</title>
-<meta name="claude:search" content="An interactive network atlas of data-visualization job postings in Budapest and New York, joined by the visualization skills each documents. Zoom, filter by city, inclusion level and family, search, and open any posting to read its supporting evidence and verification status. Editorial network graph in condensed type with orange radial glyphs on warm paper.">
+<meta name="author" content="Liza Panna Sas">
+<meta name="description" content="The Data Visualization Job Landscape — Budapest &amp; New York City. A study of 48 job postings recorded on 25 November 2026: the visualization work they describe, the skills that connect them, and what the advertised salaries could cover. Research, concept &amp; visualization by Liza Panna Sas, 2026.">
+<title>The Data Visualization Job Landscape — Budapest &amp; New York City</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="atlas.css">
 </head>
 <body>
+<!-- The visible title is drawn in the map; this is the page's heading for assistive technology. -->
+<h1 class="sr-only">The Data Visualization Job Landscape — Budapest &amp; New York City</h1>
+
+<!-- The control bar comes first in reading and tab order (search is the first stop); it is position:fixed, so it still sits at the bottom. -->
+<nav id="bar" aria-label="Explore">
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search jobs, employers or skills" aria-label="Search jobs, employers or skills" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+  </div>
+  <!-- One "Show" heading; each group is pick-one with "all" first. Clicking a chosen option again returns to all. -->
+  <div class="show" role="group" aria-label="Show on the map">
+    <span class="h" aria-hidden="true">Show</span>
+    <div class="seg" role="group" aria-label="City">
+      <button type="button" data-city="all" class="on" aria-pressed="true">Both cities</button>
+      <button type="button" data-city="NYC" aria-pressed="false">New York</button>
+      <button type="button" data-city="Budapest" aria-pressed="false">Budapest</button>
+    </div>
+    <div class="seg" role="group" aria-label="Inclusion level">
+      <button type="button" data-level="all" class="on" aria-pressed="true">Core &amp; related</button>
+      <button type="button" data-level="CORE" aria-pressed="false">Core</button>
+      <button type="button" data-level="RELATED" aria-pressed="false">Related</button>
+    </div>
+    <div class="seg" role="group" aria-label="Role type">
+      <button type="button" data-fam="all" class="on" aria-pressed="true">All roles</button><span id="fams"></span>
+    </div>
+    <div class="seg" role="group" aria-label="Pay">
+      <button type="button" data-pay="disclosed" aria-pressed="false">Salary disclosed</button>
+    </div>
+  </div>
+  <div class="tools">
+    <button type="button" id="btn-pay" aria-expanded="false" aria-controls="pay">Pay &amp; living costs</button>
+    <button type="button" id="btn-key" aria-expanded="false" aria-controls="key">About the data</button>
+    <button type="button" id="btn-reset" class="idle">Reset</button>
+  </div>
+  <!-- the locator lives in the bar: it orients without covering the map -->
+  <div id="locator" aria-hidden="true"><svg id="loc-svg"></svg></div>
+  <div id="status" aria-live="polite"></div>
+</nav>
+
 <main id="stage" aria-label="Network of job postings and the visualization skills they document">
-  <svg id="map" role="img" aria-labelledby="map-title">
-    <title id="map-title">Where does visualization live? Job postings in Budapest and New York joined by the visualization skills documented for each.</title>
+  <!-- No SVG <title> here: browsers show it as a native tooltip over the whole map. The accessible name lives in aria-label.
+       role="group" (not "img"): the map contains 72 focusable postings and skills, which an img role would hide from assistive technology. -->
+  <svg id="map" role="group" aria-label="The Data Visualization Job Landscape, Budapest and New York City: job postings joined by the visualization skills documented for each. The layout shows shared skills, not geography. Use Tab to move between postings and skills, Enter to open one.">
     <defs id="defs"></defs>
     <rect id="paper" x="0" y="0" width="100%" height="100%"></rect>
-    <g id="world">
+    <g id="world" aria-hidden="true">
       <g id="strands"></g>
-      <g id="poster" aria-hidden="true"></g>
+      <g id="poster"></g>
     </g>
     <g id="glyphs"></g>
     <g id="labels" aria-hidden="true"></g>
@@ -24,58 +65,43 @@
   <div id="grain" aria-hidden="true"></div>
 </main>
 
-<div id="tip" role="tooltip" hidden></div>
-
 <aside id="inspector" aria-live="polite" hidden>
+  <button id="ins-back" class="back" type="button" hidden aria-label="Back to previous view">←</button>
   <button id="ins-close" class="x" type="button" aria-label="Close the record">×</button>
   <div id="ins-body"></div>
 </aside>
 
-<div id="locator" hidden aria-hidden="true"><svg id="loc-svg"></svg></div>
 <div id="legend" class="ov" hidden aria-label="Legend"></div>
 <div id="about" class="ov" hidden></div>
 <div id="context" class="ov" hidden aria-live="polite"></div>
 
-<section id="key" hidden aria-label="Key, caveats and decisions awaiting review">
-  <button id="key-close" class="x" type="button" aria-label="Close the key">×</button>
+<section id="key" hidden aria-label="About the data: the sample, how to read the map, sources and method">
+  <button id="key-back" class="back" type="button" hidden aria-label="Back to previous view">←</button>
+  <button id="key-close" class="x" type="button" aria-label="Close About the data">×</button>
   <div id="key-body"></div>
+</section>
+
+<section id="pay" hidden aria-label="Pay and living costs: advertised salaries and what they could cover">
+  <button id="pay-back" class="back" type="button" hidden aria-label="Back to previous view">←</button>
+  <button id="pay-close" class="x" type="button" aria-label="Close Pay and living costs">×</button>
+  <div id="pay-body"></div>
+</section>
+
+<!-- A personal note, kept apart from the methodology in About the data. Opened from the line under the map and from About the data. -->
+<section id="why" hidden aria-labelledby="why-h">
+  <button id="why-back" class="back" type="button" hidden aria-label="Back to previous view">←</button>
+  <button id="why-close" class="x" type="button" aria-label="Close Why I made this">×</button>
+  <h2 id="why-h" tabindex="-1">Why I made this</h2>
+  <p>I work in recruitment, but I’m hoping to move into data visualization. I started this project because I wanted to understand what kinds of jobs actually exist in the field, both in Budapest and, perhaps one day, New York.</p>
+  <p>It turned into something useful on two levels. I got to explore the career paths and skills I might want to develop, while also learning how to turn my own research into an interactive visualization.</p>
+  <p class="last">In a way, this is both a map of a profession and a map of where I might go next.</p>
 </section>
 
 <div id="results" role="listbox" hidden></div>
 
-<nav id="bar" aria-label="Explore">
-  <div class="search">
-    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a posting, employer or skill" aria-label="Search postings, employers and skills" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
-  </div>
-  <div class="grp" role="group" aria-label="City">
-    <span class="h">City</span>
-    <button type="button" data-city="all" class="on" aria-pressed="true">Both</button>
-    <button type="button" data-city="NYC" aria-pressed="false">New York</button>
-    <button type="button" data-city="Budapest" aria-pressed="false">Budapest</button>
-  </div>
-  <div class="grp" role="group" aria-label="Inclusion level">
-    <span class="h">Inclusion</span>
-    <button type="button" data-level="CORE" class="on" aria-pressed="true">Core</button>
-    <button type="button" data-level="RELATED" class="on" aria-pressed="true">Related</button>
-  </div>
-  <div class="grp" role="group" aria-label="Proposed professional family">
-    <span class="h">Family</span>
-    <span id="fams"></span>
-  </div>
-  <div class="grp" role="group" aria-label="Posting size">
-    <span class="h">Size</span>
-    <button type="button" data-size="uniform" class="on" aria-pressed="true">Uniform</button>
-    <button type="button" data-size="documented" aria-pressed="false" title="Size by how many skills were documented for the posting: a measure of documentation, not of demand">Documented</button>
-  </div>
-  <div class="grp tools">
-    <button type="button" id="btn-key" aria-expanded="false">Key &amp; caveats</button>
-    <button type="button" id="btn-reset">Reset</button>
-  </div>
-  <div id="status" aria-live="polite"></div>
-</nav>
-
 <script src="vendor/d3.min.js"></script>
 <script src="data/atlas-data.js"></script>
+<script src="data/context-data.js"></script>
 <script src="atlas.js"></script>
 </body>
 </html>

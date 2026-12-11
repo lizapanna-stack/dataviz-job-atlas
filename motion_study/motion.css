@@ -1,0 +1,17 @@
+/* Motion study only. Nothing here is loaded by the published atlas. */
+html.mx-pre #strands, html.mx-pre #glyphs .node, html.mx-pre #labels { opacity: 0 }
+/* while a motion runs, its frames set opacity directly; CSS fades would lag behind them */
+#map.mx-anim .node, #map.mx-anim .strand, #map.mx-anim .lab { transition: none !important }
+/* the closest posting in the other city, when it falls outside the top five: lit like a closest role */
+#map.focus .node.mx-x { opacity: .95 }
+#map.focus .strand.mx-x { opacity: .5 }
+
+#mx-bar { position: fixed; left: 14px; bottom: calc(var(--bar) + 66px); z-index: 60; width: 400px; max-width: calc(100vw - 28px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  padding: 8px 12px 9px; background: rgba(241,245,249,.94); border: 1px solid rgba(27,31,38,.22);
+  font: 13px/1.35 Spectral, Georgia, serif; color: var(--ink2) }
+@media (max-width:1149px) { #mx-bar { bottom: calc(var(--bar) + 10px) } }
+#mx-bar .mx-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--verm-text) }
+#mx-bar .mx-sub { font-style: italic; color: var(--ink3); flex-basis: calc(100% - 110px) }
+#mx-bar button { font: inherit; background: none; border: 0; border-bottom: 1px solid rgba(27,31,38,.35); padding: 0 0 1px; color: var(--ink); cursor: pointer }
+#mx-bar button:hover, #mx-bar button:focus-visible { border-bottom-color: var(--verm) }
+#mx-bar #mx-note { flex-basis: 100%; margin: 0; font-style: italic; color: var(--ink2); min-height: 2.7em; padding-top: 4px; border-top: 1px solid rgba(27,31,38,.15) }

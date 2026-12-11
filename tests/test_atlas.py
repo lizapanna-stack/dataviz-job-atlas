@@ -9,7 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = "file://" + str(ROOT / "site/index.html")
 src = (ROOT / "site/data/atlas-data.js").read_text()
 D = json.loads(src[src.index("=") + 1:].strip().rstrip(";"))
-JOBS = D["jobs"]; LINKS = D["links"]; HELD = {h["id"] for h in D["held"]}
+JOBS = D["jobs"]; LINKS = D["links"]
+_c = (ROOT / "site/data/context-data.js").read_text(encoding="utf-8")
+CTXD = json.loads(_c[_c.index("=") + 1:].strip().rstrip(";"))      # time, place and advertised pay (research/context)
+# records validated out of the public atlas (HOLD / EXCLUDED) — they live only in the research archive
+OUTC = json.loads((ROOT / "research/validation/outcomes.json").read_text(encoding="utf-8"))["outcomes"]
+ARCHIVED = {k for k, o in OUTC.items() if not o["publish"]}
+WORKFLOW = ["Phase-4", "mocked", "awaiting a person", "Held for review", "Model-assisted", "model-assisted", "not yet checked", "Needs human approval", "rev3", "atlas v1"]
 NJ, NS, NL = len(JOBS), sum(1 for n in D["nodes"] if n["kind"] == "skill"), len(LINKS)
 EVC = Counter(l["ev"] for l in LINKS)
 results = []
@@ -81,7 +87,8 @@ with sync_playwright() as p:
         doc = {(j["id"], "s:" + s["id"]) for j in JOBS.values() for s in j["skills"] if s["link"]}
         check(V + "every strand is a documented mention and every mention is drawn", drawn == doc, f"{len(drawn)}/{len(doc)}")
         onmap = set(pg.evaluate("() => [...document.querySelectorAll('#glyphs g.node.job')].map(g=>g.dataset.id)"))
-        check(V + "held records are not on the map", not (onmap & HELD) and "BUD-P4-08" in HELD and "GH:thenewyorktimes:4739489005" in HELD)
+        check(V + "archived (held / excluded) records are not on the map or in the data", not (onmap & ARCHIVED) and not (set(JOBS) & ARCHIVED) and not D["held"] and len(ARCHIVED) == 10)
+        check(V + "published set matches the validation outcomes", set(JOBS) == {k for k, o in OUTC.items() if o["publish"]}, len(JOBS))
         # overview: quiet, legible
         L = pg.evaluate(LABELS_JS)
         check(V + "overview is quiet: no posting titles, ≤ 10 skill labels", not L["jobs"] and len(L["skills"]) <= 10, L["skills"])
@@ -127,28 +134,28 @@ with sync_playwright() as p:
         if vw == 1440:
             # record: evidence-first editorial sequence
             seq = pg.evaluate("""() => { const t = document.querySelector('#ins-body').innerText; const at = s => t.indexOf(s);
-              return {title: at('PEOPLE DATA'), why: at('WHY IT IS HERE'), lead: at('Visualization is central'), quote: at('“Develop and maintain'), status: at('STATUS'), skills: at('DOCUMENTED SKILLS'), conn: at('CONNECTED ROLES'), prov: at('PROVENANCE AND METHOD'), full: at('FULL DESCRIPTION'),
+              return {title: at('PEOPLE DATA'), why: at('WHY IT IS HERE'), lead: at('Visualization is central'), quote: at('“Develop and maintain'), status: at('STATUS'), skills: at('DOCUMENTED SKILLS'), conn: at('CLOSEST ROLES'), prov: at('SOURCE AND RECORD'), full: at('FULL JOB DESCRIPTION'),
                 qsize: parseFloat(getComputedStyle(document.querySelector('.ev-quote .q')).fontSize), opened: [...document.querySelectorAll('#ins-body details')].filter(d=>d.open).length}; }""")
             order = [seq[k] for k in ("title", "why", "lead", "quote", "status", "skills", "conn", "prov", "full")]
-            check(V + "record reads: title → why → evidence → status → skills → connections → provenance → full text", all(x >= 0 for x in order) and order == sorted(order), seq)
+            check(V + "record reads: title → why → evidence → status → skills → closest roles → source → full text", all(x >= 0 for x in order) and order == sorted(order), seq)
             check(V + "evidence quote is prominently typeset (≥ 18 px); technical detail starts collapsed", seq["qsize"] >= 18 and seq["opened"] == 0, seq["qsize"])
             body = pg.evaluate("document.querySelector('#ins-body').innerText")
-            check(V + "record states it is a research proposal not validated by a person", "not yet validated by a person" in body and "Core inclusion" in body and "Verified open at capture" in body)
+            check(V + "record reads as a finished record: level, open status at capture, no review-workflow wording", "Core inclusion" in body and "Captured November 2026" in body and "not rechecked since" in body and not any(w in body for w in WORKFLOW))
             pg.click(".txtbtn:has-text('See it in the full description')"); pg.wait_for_timeout(500)
             ft = pg.evaluate("() => ({open: document.querySelector('#ft-details').open, inc: document.querySelectorAll('#fulltext mark.inc').length, len: document.querySelector('#fulltext').textContent.length})")
             check(V + "evidence opens in the preserved description, passage marked", ft["open"] and ft["inc"] >= 1 and ft["len"] == len(JOBS[J]["source"]["text"]), ft)
-            n_conn = pg.evaluate("document.querySelectorAll('#ins-body ul.conn li').length")
-            check(V + "every connected role is listed", n_conn == len(nb), f"{n_conn}/{len(nb)}")
+            n_conn = pg.evaluate("document.querySelectorAll('#ins-body details.more ul.conn li').length")
+            check(V + "every posting sharing a skill is listed under the closest roles", n_conn == len(nb), f"{n_conn}/{len(nb)}")
             pg.click("#ins-body .chip >> nth=0"); pg.wait_for_timeout(900)
             check(V + "skill chip opens the skill", pg.evaluate("__atlas.state.selected").startswith("s:"))
             pg.evaluate("__atlas.select('BUD-P4-03', {fly:true})"); pg.wait_for_timeout(900)
             bt = pg.evaluate("document.querySelector('#ins-body').innerText")
-            check(V + "Budapest record marks evidence as recorded, not quoted", "not a quotation" in bt and "Recorded evidence only" in bt and not pg.evaluate("!!document.querySelector('#ft-details')"))
-            pg.evaluate("__atlas.select('GH:thenewyorktimes:4739489005')"); pg.wait_for_timeout(500)
+            check(V + "Budapest record marks evidence as recorded, not quoted", "not a quotation" in bt and "Recorded by hand" in bt and not pg.evaluate("!!document.querySelector('#ft-details')"))
+            pg.evaluate("__atlas.select('GH:thenewyorktimes:4758720005', {fly:true})"); pg.wait_for_timeout(900)
             ht = pg.evaluate("document.querySelector('#ins-body').innerText")
-            check(V + "held record (audit change) explains the change and asks for human approval", "Held for review" in ht and "RELATED/DAI → HOLD" in ht and "Needs human approval" in ht, ht[:120])
+            check(V + "reclassified record shows its validated duty evidence", "Build reporting and dashboards" in ht and "Related inclusion" in ht, ht[:120])
             pg.evaluate("__atlas.select('SOC:805838:external', {fly:true})"); pg.wait_for_timeout(900)
-            check(V + "borderline inclusion is flagged for human approval", "Borderline — needs human approval" in pg.evaluate("document.querySelector('#ins-body').innerText"))
+            check(V + "formerly borderline record shows no review-workflow wording", not any(w in pg.evaluate("document.querySelector('#ins-body').innerText") for w in WORKFLOW))
             pg.evaluate("__atlas.select('SOC:810408:external', {fly:true})"); pg.wait_for_timeout(900)
             check(V + "corrected evidence shows the duty, not the requirement", "Collect, analyze, and visualize" in pg.evaluate("document.querySelector('.ev-quote').innerText"))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
@@ -159,55 +166,87 @@ with sync_playwright() as p:
         nb_ = sum(1 for j in JOBS.values() if j["city"] == "Budapest")
         check(V + f"Budapest filter → {nb_} postings", active(pg) == nb_, active(pg))
         ctx = pg.evaluate("() => ({shown: !document.querySelector('#context').hidden, t: document.querySelector('#context').innerText, legend: !document.querySelector('#legend').hidden})")
-        check(V + "context note: subset size, what the figures mean, Budapest evidence caveat", ctx["shown"] and f"{nb_} of {NJ}" in ctx["t"] and "count these" in ctx["t"] and "No Budapest description was preserved" in ctx["t"] and not ctx["legend"], ctx["t"][:160])
-        lab = pg.evaluate("() => [...document.querySelectorAll('#labels g.lab[data-kind=skill]')].map(g => [g.dataset.id, g.querySelector('text.six').textContent, (g.querySelector('text.of')||{}).textContent])")
+        check(V + "context note: subset size, what the figures mean, Budapest evidence caveat", ctx["shown"] and f"{nb_} of {NJ}" in ctx["t"] and "counts these" in ctx["t"] and "no description was saved" in ctx["t"] and not ctx["legend"], ctx["t"][:160])
+        lab = pg.evaluate("() => [...document.querySelectorAll('#labels g.lab[data-kind=skill]')].map(g => g.textContent)")
         exp = {}
         for l in LINKS:
             if JOBS[l["s"]]["city"] == "Budapest": exp[l["t"]] = exp.get(l["t"], 0) + 1
         df = Counter(l["t"] for l in LINKS)
-        check(V + "skill figures count the filtered postings, with the whole-sample figure beside", lab and all(int(n) == exp.get(i, 0) and of and of.strip() == f"of {df[i]}" for i, n, of in lab), lab)
+        check(V + "skill labels on the map carry names only (no counts)", lab and not any(ch.isdigit() for t in lab for ch in t), lab)
+        pg.evaluate("__atlas.select('s:powerbi', {still: true})")
+        card = pg.evaluate("document.querySelector('.bigcap').textContent")
+        check(V + "a skill's record counts the filtered postings and the full sample", pg.evaluate("document.querySelector('.bignum').textContent") == str(exp.get("s:powerbi", 0)) and f"{df['s:powerbi']} of {NJ} postings in the full sample" in card, card)
+        pg.evaluate("__atlas.select(null)")
         dim = pg.evaluate("document.querySelectorAll('line.tick.dim').length")
         check(V + "dial ticks of hidden postings are dimmed", dim == sum(1 for l in LINKS if JOBS[l["s"]]["city"] != "Budapest"), dim)
         notes = pg.evaluate("[...document.querySelectorAll('#poster .pnote text')].map(t=>t.textContent).join(' ')")
-        check(V + "poster figures are marked as whole-sample while filtered", "WHOLE SAMPLE" in notes)
+        check(V + "no names for network shapes on the poster (only the unconnected-posting note)", not any(w in notes.upper() for w in ("KNOT", "CROWN", "SPATIAL ARM", "DOTTED THREADS")))
         check(V + "filters never move a node", positions(pg) == base)
-        pg.click('[data-city="NYC"]'); pg.wait_for_timeout(150)
-        check(V + "New York filter", active(pg) == NJ - nb_ and "Budapest has none" in pg.evaluate("document.querySelector('#context').innerText"), active(pg))
-        pg.click('[data-city="all"]'); pg.click('[data-level="RELATED"]'); pg.wait_for_timeout(120)
+        pg.click('#bar [data-city="NYC"]'); pg.wait_for_timeout(150)
+        check(V + "New York filter", active(pg) == NJ - nb_ and "not a cross-section of the New York market" in pg.evaluate("document.querySelector('#context').innerText"), active(pg))
+        # "Show" groups are pick-one: choosing a value shows only it; choosing it again returns to all
+        pg.click('#bar [data-city="all"]'); pg.click('#bar [data-level="CORE"]'); pg.wait_for_timeout(120)
         check(V + "Core only", active(pg) == sum(1 for j in JOBS.values() if j["level"] == "CORE"), active(pg))
-        pg.click('[data-level="RELATED"]'); pg.click('[data-level="CORE"]'); pg.wait_for_timeout(120)
+        pg.click('#bar [data-level="RELATED"]'); pg.wait_for_timeout(120)
         check(V + "Related only", active(pg) == sum(1 for j in JOBS.values() if j["level"] == "RELATED"), active(pg))
-        pg.click('[data-level="CORE"]')
+        pg.click('#bar [data-level="RELATED"]'); pg.wait_for_timeout(120)
+        check(V + "choosing the active option again returns to all", active(pg) == NJ, active(pg))
         for fam in D["families"]:
-            for o in D["families"]:
-                if o != fam: pg.click(f'[data-fam="{o}"]')
-            pg.wait_for_timeout(100); n = sum(1 for j in JOBS.values() if j["family"] == fam)
-            check(V + f"family {fam} only → {n}", active(pg) == n, active(pg))
-            for o in D["families"]:
-                if o != fam: pg.click(f'[data-fam="{o}"]')
-        pg.wait_for_timeout(150)
+            pg.click(f'#bar [data-fam="{fam}"]'); pg.wait_for_timeout(100); n = sum(1 for j in JOBS.values() if j["family"] == fam)
+            check(V + f"role type {fam} only → {n}", active(pg) == n, active(pg))
+        pg.click('#bar [data-fam="all"]'); pg.wait_for_timeout(150)
         check(V + "all filters restored", active(pg) == NJ and pg.evaluate("document.querySelector('#context').hidden"))
+        # salary disclosed: only postings with an advertised salary; a missing salary is never a zero
+        pg.click('#bar [data-pay]'); pg.wait_for_timeout(200)
+        npay = sum(1 for v in CTXD["records"].values() if v["pay"].get("status") == "disclosed")
+        check(V + f"Salary disclosed → {npay} postings, all New York, with the coverage caveat", active(pg) == npay and "No Budapest posting" in pg.evaluate("document.querySelector('#context').innerText"), active(pg))
+        pg.click('#bar [data-pay]'); pg.wait_for_timeout(150)
+        check(V + "choosing Salary disclosed again returns to all", active(pg) == NJ)
+        # Back: a job → its first skill → a connected job, then Back twice returns to the job; Close ends the trail
+        nav = pg.evaluate("""async () => { const A=__atlas, wait=ms=>new Promise(r=>setTimeout(r,ms)), q=s=>document.querySelector(s);
+          A.select('SOC:809396:external'); await wait(1300); const t0=q('#inspector h2').textContent, hidden0=q('#ins-back').hidden;
+          q('#inspector .chip').click(); await wait(900); [...document.querySelectorAll('#inspector .conn .lnk')].find(b=>b.textContent!==t0).click(); await wait(1300);
+          q('#ins-back').click(); await wait(400); q('#ins-back').click(); await wait(400);
+          const back=q('#inspector h2').textContent, left=A.NAV.stack.length; q('#ins-close').click(); await wait(200);
+          return {hidden0, ok: back===t0, left, after: A.NAV.stack.length}; }""")
+        check(V + "Back retraces job → skill → job, then Close clears the trail", nav["hidden0"] and nav["ok"] and nav["left"] == 0 and nav["after"] == 0, nav)
         # search
         pg.click('[data-city="Budapest"]'); pg.fill("#q", "graphics intensive"); pg.wait_for_timeout(150); pg.keyboard.press("Enter"); pg.wait_for_timeout(1000)
         check(V + "search: a posting hidden by a filter clears the filter and opens", pg.evaluate("__atlas.state.selected") == "GH:thenewyorktimes:4728037005" and active(pg) == NJ)
         pg.fill("#q", "power bi"); pg.wait_for_timeout(120); pg.keyboard.press("Enter"); pg.wait_for_timeout(900)
         check(V + "search finds a skill", pg.evaluate("__atlas.state.selected") == "s:powerbi")
+        sk = pg.evaluate("document.querySelector('#ins-body').innerText")
+        n_pbi = sum(1 for l in LINKS if l["t"] == "s:powerbi")
+        check(V + "skill card states the count with its denominator and the city split", f"of {NJ} postings in this sample" in sk and pg.evaluate("document.querySelector('.bignum').textContent") == str(n_pbi) and "Cities: New York" in sk, sk[:160])
+        # motion: a selection animates existing lines only, then restores every path exactly; filters and Reset settle at once
+        mo = pg.evaluate("""async () => { const A=__atlas, wait=ms=>new Promise(r=>setTimeout(r,ms));
+          const pl=p=>'M'+p.map(q=>q[0]+','+q[1]).join('L'), ex=g=>{const l=g.__data__,n=l.route.length-1,c=[0,Math.round(n*.25),Math.round(n*.5),Math.round(n*.75),n];return l.ev==='text'?[0,1,2,3].map(s=>pl(l.route.slice(c[s],c[s+1]+1))):[pl(l.route)]};
+          const broken=()=>[...document.querySelectorAll('#strands g.strand')].filter(g=>ex(g).join()!==[...g.querySelectorAll('path')].map(x=>x.getAttribute('d')).join()).length;
+          A.select(null); A.select('SOC:793631:external'); const started=!!A.motion.run; const t0=performance.now(); while(A.motion.run) await wait(10); const ms=performance.now()-t0;
+          const settled=broken(); A.select('s:powerbi'); document.querySelector('#bar [data-city="Budapest"]').click(); const afterFilter={running:!!A.motion.run, broken:broken()};
+          document.querySelector('#bar [data-city="all"]').click(); A.select(null);
+          return {started, ms, settled, afterFilter}; }""")
+        check(V + "posting trace runs about a second and restores every line", mo["started"] and mo["ms"] < 1400 and mo["settled"] == 0, mo)
+        check(V + "a filter during motion settles at once", not mo["afterFilter"]["running"] and mo["afterFilter"]["broken"] == 0, mo["afterFilter"])
+        weak = pg.evaluate("""() => { const A=__atlas; let tagged=0, weak=0; for (const id of Object.keys(ATLAS_DATA.jobs).filter(j=>A.byId.has(j))) { const all=A.SIMS.get(id)||[];
+          weak += all.slice(0,5).filter(c=>!A.strongTie(c)).length; A.select(id); tagged += (document.querySelector('#ins-body').innerText.match(/shares only one widely named skill/g)||[]).length; } A.select(null); return {weak, tagged}; }""")
+        check(V + "every weak closest-role tie is named in the record", weak["weak"] == weak["tagged"], weak)
         pg.fill("#q", "measurement"); pg.wait_for_timeout(120)
-        check(V + "search also finds held records", "held" in pg.evaluate("document.querySelector('#results').innerText").lower())
+        check(V + "search does not surface records outside the published atlas", "Nothing" in pg.evaluate("document.querySelector('#results').innerText"))
         pg.fill("#q", "zzzz"); pg.wait_for_timeout(120)
         check(V + "search reports no match", "Nothing" in pg.evaluate("document.querySelector('#results').textContent"))
         pg.keyboard.press("Escape"); fresh(pg)
         # key
         pg.click("#btn-key"); pg.wait_for_timeout(200)
         kt = pg.evaluate("document.querySelector('#key').innerText")
-        check(V + "key lists decisions awaiting a person and the held records", "DECISIONS AWAITING A PERSON" in kt.upper() and f"HELD FOR REVIEW · {len(HELD)}" in kt.upper() and "Lead Product Designer" in kt and "Analyst, Measurement & Insights" in kt)
+        check(V + "About the data: credit, inclusion rule and method; no review lists", "Liza Panna Sas" in kt and "INCLUSION RULE" in kt.upper() and "HOW THE SAMPLE WAS BUILT AND CHECKED" in kt.upper() and not any(w in kt for w in WORKFLOW))
         pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
         # size
         r0 = pg.evaluate("() => document.querySelector('g.node[data-id=\"GH:thenewyorktimes:4728037005\"] path') && document.querySelector('g.node[data-id=\"GH:thenewyorktimes:4728037005\"] circle:nth-of-type(3)').getAttribute('r')")
-        pg.click('[data-size="documented"]'); pg.wait_for_timeout(120)
+        pg.click("#btn-key"); pg.wait_for_timeout(150); pg.click('#key [data-size="documented"]'); pg.wait_for_timeout(120)  # size lives in the key
         r1 = pg.evaluate("() => document.querySelector('g.node[data-id=\"GH:thenewyorktimes:4728037005\"] circle:nth-of-type(3)').getAttribute('r')")
         check(V + "uniform size by default; 'Documented' rescales", float(r1) > float(r0), (r0, r1))
-        pg.click('[data-size="uniform"]')
+        pg.click('#key [data-size="uniform"]'); pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
         # keyboard
         pg.focus('g.node[data-id="NYC-P4-08"]'); pg.keyboard.press("Enter"); pg.wait_for_timeout(900)
         check(V + "keyboard: Enter opens the focused node and moves focus to the record", pg.evaluate("__atlas.state.selected") == "NYC-P4-08" and pg.evaluate("document.activeElement.tagName") == "H2")

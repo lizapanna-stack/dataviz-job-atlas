@@ -1,271 +1,182 @@
-posting_id,skill_id,skill,evidence,used_as_link,snippet_from_full_text
-BUD-P4-01,p_info,Information design / infographics,recorded,True,
-BUD-P4-01,p_interactive,Interactive graphics,recorded,True,
-BUD-P4-01,flourish,Flourish,recorded (preferred),True,
-BUD-P4-01,datawrapper,Datawrapper,recorded (preferred),True,
-BUD-P4-01,tableau,Tableau,recorded (preferred),True,
-BUD-P4-01,excel,Excel,recorded,False,
-BUD-P4-02,powerbi,Power BI,recorded,True,
-BUD-P4-02,dax,DAX / Power Query,recorded,False,
-BUD-P4-02,qlik,Qlik,recorded (preferred),True,
-BUD-P4-03,powerbi,Power BI,recorded,True,
-BUD-P4-03,dax,DAX / Power Query,recorded,False,
-BUD-P4-03,sql,SQL,recorded,False,
-BUD-P4-03,python,Python,recorded (preferred),False,
-BUD-P4-03,p_dash,Dashboard development,recorded excerpt,True,
-BUD-P4-04,powerbi,Power BI,recorded,True,
-BUD-P4-04,dax,DAX / Power Query,recorded,False,
-BUD-P4-04,sql,SQL,recorded,False,
-BUD-P4-04,python,Python,recorded (preferred),False,
-BUD-P4-04,p_dash,Dashboard development,recorded excerpt,True,
-BUD-P4-05,powerbi,Power BI,recorded,True,
-BUD-P4-05,dax,DAX / Power Query,recorded,False,
-BUD-P4-05,sql,SQL,recorded,False,
-BUD-P4-05,p_dash,Dashboard development,recorded excerpt,True,
-BUD-P4-06,powerbi,Power BI,recorded,True,
-BUD-P4-06,tableau,Tableau,recorded,True,
-BUD-P4-06,p_dash,Dashboard development,recorded excerpt,True,
-BUD-P4-07,webfront,JavaScript / HTML / CSS,recorded,True,
-BUD-P4-07,react,React,recorded,True,
-BUD-P4-07,p_dash,Dashboard development,recorded excerpt,True,
-BUD-PR-01,powerbi,Power BI,recorded,True,
-BUD-PR-01,dax,DAX / Power Query,recorded,False,
-BUD-PR-01,sql,SQL,recorded,False,
-BUD-PR-01,p_dash,Dashboard development,recorded excerpt,True,
-BUD-PR-02,powerbi,Power BI,recorded,True,
-BUD-PR-02,tableau,Tableau,recorded,True,
-BUD-PR-02,sql,SQL,recorded,False,
-BUD-PR-02,p_dash,Dashboard development,recorded excerpt,True,
-GH:thenewyorktimes:4704062005,svelte,Svelte,full text,True,…tes and interactive applications Demonstrated experience working with Svelte or other modern web technologies Expertise in managing applications i…
-GH:thenewyorktimes:4704062005,webfront,JavaScript / HTML / CSS,full text,True,"…ent of interactive graphics, data dashboards and Web sites, including HTML, CSS and JavaScript Expertise in building software and tooling for th…"
-GH:thenewyorktimes:4704062005,p_dash,Dashboard development,full text,True,"…ant experience Expertise in development of interactive graphics, data dashboards and Web sites, including HTML, CSS and JavaScript Expertise in buildi…"
-GH:thenewyorktimes:4704062005,p_interactive,Interactive graphics,full text,True,"…he New York Times is looking to hire an experienced engineer to build interactive applications, infrastructure, and tools that power our visual journalism. Our most…"
-GH:thenewyorktimes:4704062005,p_maps,Maps & cartography,full text,True,…isual thinkers with creative backgrounds ranging from architecture to cartography to computer science. We are curious about all kinds of things and see…
-GH:thenewyorktimes:4704062005,p_story,Data storytelling,full text,True,…duals who bring their own curiosity to bear in creative approaches to storytelling. Applications should include links to a portfolio or code repositorie…
-GH:thenewyorktimes:4704062005,p_info,Information design / infographics,full text,True,"…predictable news production environment Skill in interface design and information graphic design Curiosity and interest in the news, and in finding innovative…"
-GH:thenewyorktimes:4704062005,p_news,News graphics,full text,True,"…ld interactive applications, infrastructure, and tools that power our visual journalism. Our most ambitious data-driven projects rely on bespoke systems to p…"
-GH:thenewyorktimes:4704062005,p_ux,Interface / UX design,full text,True,"…change in a daily, unpredictable news production environment Skill in interface design and information graphic design Curiosity and interest in the news, an…"
-GH:thenewyorktimes:4724759005,powerbi,Power BI,full text,True,"…uery, Complex Nested Formulas) and data visualization tools (Tableau, Power BI, or Visier). Preferred Qualifications Bachelor’s Degree in Human Reso…"
-GH:thenewyorktimes:4724759005,tableau,Tableau,full text,True,"…, Power Query, Complex Nested Formulas) and data visualization tools (Tableau, Power BI, or Visier). Preferred Qualifications Bachelor’s Degree in…"
-GH:thenewyorktimes:4724759005,p_dash,Dashboard development,full text,True,…and maintain automated Total Rewards benchmarking tools and executive dashboards. Lead the advancement of data insight capabilities to support compens…
-GH:thenewyorktimes:4724759005,sql,SQL,full text,False,"…Bachelor’s Degree in Human Resources or related field Experience with SQL, Python, or R. CCP (Certified Compensation Professional) or GRP certi…"
-GH:thenewyorktimes:4724759005,python,Python,full text,False,"…lor’s Degree in Human Resources or related field Experience with SQL, Python, or R. CCP (Certified Compensation Professional) or GRP certification…"
-GH:thenewyorktimes:4724759005,excel,Excel,full text,False,"…experience with HCM systems (e.g., Workday). Advanced proficiency in Excel (VBA, Power Query, Complex Nested Formulas) and data visualization to…"
-GH:thenewyorktimes:4724759005,dax,DAX / Power Query,full text,False,"…with HCM systems (e.g., Workday). Advanced proficiency in Excel (VBA, Power Query, Complex Nested Formulas) and data visualization tools (Tableau, Powe…"
-GH:thenewyorktimes:4728037005,d3,D3.js,full text,True,"…2+ years of experience working with graphics tools and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Inte…"
-GH:thenewyorktimes:4728037005,webfront,JavaScript / HTML / CSS,full text,True,"…f experience working with graphics tools and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Interest in data vi…"
-GH:thenewyorktimes:4728037005,xr,WebGL / WebXR / 3-D,full text,True,"…s and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Interest in data visualization, cartography or other forms o…"
-GH:thenewyorktimes:4728037005,illustrator,Adobe Illustrator,full text,True,"…ation graphic design Experience with Adobe Creative Suite, especially Illustrator, or with design tools like Figma A portfolio demonstrating experience…"
-GH:thenewyorktimes:4728037005,figma,Figma,full text,True,"…obe Creative Suite, especially Illustrator, or with design tools like Figma A portfolio demonstrating experience with news graphics or interactiv…"
-GH:thenewyorktimes:4728037005,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…hics tools and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Interest in data visualization, cartograph…"
-GH:thenewyorktimes:4728037005,p_interactive,Interactive graphics,full text,True,…like Figma A portfolio demonstrating experience with news graphics or interactive visualizations Preferred Qualifications : News or visual internships or equivalent e…
-GH:thenewyorktimes:4728037005,p_maps,Maps & cartography,full text,True,"…ournalists from diverse creative backgrounds, including architecture, cartography, and computer science. We cover all topics across the news cycle, mot…"
-GH:thenewyorktimes:4728037005,p_story,Data storytelling,full text,True,"…bring their own inquisitive nature to develop creative approaches to storytelling, including those who may not have previously considered working in an…"
-GH:thenewyorktimes:4728037005,p_info,Information design / infographics,full text,True,"…to start producing work in these areas Skill in interface design and information graphic design Experience with Adobe Creative Suite, especially Illustrator,…"
-GH:thenewyorktimes:4728037005,p_news,News graphics,full text,True,"…oftware Interest in data visualization, cartography or other forms of visual journalism and the skills to start producing work in these areas Skill in interf…"
-GH:thenewyorktimes:4728037005,p_ux,Interface / UX design,full text,True,"…nalism and the skills to start producing work in these areas Skill in interface design and information graphic design Experience with Adobe Creative Suite,…"
-GH:thenewyorktimes:4728037005,python,Python,full text,False,"…working with graphics tools and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Interest in data visualizat…"
-GH:thenewyorktimes:4728037005,r,R,full text,False,"…s of experience working with graphics tools and software, like D3.js, R, JavaScript, Python, HTML/CSS, GIS, and 3-D modeling software Interes…"
-GH:thenewyorktimes:4741427005,svelte,Svelte,full text,True,"…collaboratively. Familiarity with interactive web frameworks (such as Svelte), web mapping/GIS tools, and tools like ai2html. Experience integrati…"
-GH:thenewyorktimes:4741427005,webfront,JavaScript / HTML / CSS,full text,True,"…e Illustrator, Photoshop, Figma) and front-end web development tools (HTML, CSS, JavaScript). Demonstrated experience with data reporting, inter…"
-GH:thenewyorktimes:4741427005,illustrator,Adobe Illustrator,full text,True,"…-paced breaking news environment. Expertise in visual software (Adobe Illustrator, Photoshop, Figma) and front-end web development tools (HTML, CSS, Ja…"
-GH:thenewyorktimes:4741427005,figma,Figma,full text,True,"…ironment. Expertise in visual software (Adobe Illustrator, Photoshop, Figma) and front-end web development tools (HTML, CSS, JavaScript). Demonst…"
-GH:thenewyorktimes:4741427005,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…liarity with interactive web frameworks (such as Svelte), web mapping/GIS tools, and tools like ai2html. Experience integrating multimedia elem…"
-GH:thenewyorktimes:4741427005,p_interactive,Interactive graphics,full text,True,"…erage on major breaking stories, producing maps, charts, diagrams and interactive graphics on deadline. Your work may also include statistical visualizations, v…"
-GH:thenewyorktimes:4741427005,p_maps,Maps & cartography,full text,True,"…You will execute visual coverage on major breaking stories, producing maps, charts, diagrams and interactive graphics on deadline. Your work may…"
-GH:thenewyorktimes:4741427005,p_story,Data storytelling,full text,True,"…l visualizations, video, photography and animation. You will identify visual story angles, analyze data, and collaborate closely with Graphics colleague…"
-GH:thenewyorktimes:4741427005,p_info,Information design / infographics,full text,True,"…). Demonstrated experience with data reporting, interface design, and information graphics design. Preferred Qualifications : Excellent news judgment, strong wr…"
-GH:thenewyorktimes:4741427005,p_news,News graphics,full text,True,…e links to a portfolio or work samples to demonstrate the creation of visual journalism. Please feel free to describe your role in specific projects in your…
-GH:thenewyorktimes:4741427005,p_ux,Interface / UX design,full text,True,"…(HTML, CSS, JavaScript). Demonstrated experience with data reporting, interface design, and information graphics design. Preferred Qualifications : Excellen…"
-GH:thenewyorktimes:4747522005,webfront,JavaScript / HTML / CSS,full text,True,"…Preferred Qualifications : Familiarity with reading and editing code (HTML, CSS, JavaScript). Familiarity with tracking off-platform traffic tre…"
-GH:thenewyorktimes:4747522005,xr,WebGL / WebXR / 3-D,full text,True,"…portfolio demonstrating hands-on execution of maps, charts, diagrams, 3-D modeling or motion graphics. Expert proficiency with Adobe Creative Suite (spe…"
-GH:thenewyorktimes:4747522005,illustrator,Adobe Illustrator,full text,True,"…graphics. Expert proficiency with Adobe Creative Suite (specifically Illustrator, Photoshop and After Effects) and Figma. Experience with creating, ed…"
-GH:thenewyorktimes:4747522005,figma,Figma,full text,True,"…ive Suite (specifically Illustrator, Photoshop and After Effects) and Figma. Experience with creating, editing or art directing graphics for a pr…"
-GH:thenewyorktimes:4747522005,p_interactive,Interactive graphics,full text,True,"…ts. Guide and edit the work of other visual journalists who translate interactives, spatial models and breaking news graphics into these formats. Expert…"
-GH:thenewyorktimes:4747522005,p_maps,Maps & cartography,full text,True,"…te unified visual styles that can effectively translate complex data, maps and diagrams into digestible, high-impact visual assets to fit a vari…"
-GH:thenewyorktimes:4747522005,p_story,Data storytelling,full text,True,…nalist who wants to pioneer best practices and drive our off-platform visual storytelling. You will guide the adaptation of complex graphics for audienc…
-GH:thenewyorktimes:4747522005,p_info,Information design / infographics,full text,True,…ve extensive experience creating and editing a wide range of types of information graphics. You operate with autonomy to proactively identify new opportunities…
-GH:thenewyorktimes:4747522005,p_news,News graphics,full text,True,"…le senior visual editor to manage and execute the presentation of our graphics journalism in formats beyond nytimes.com , including social media, email newslet…"
-GH:thenewyorktimes:4750339005,webfront,JavaScript / HTML / CSS,full text,True,…Quest or similar HMDs WebXR experience Familiarity with Python and/or Javascript Experience with GLSL a plus Experience using machine learning and AI…
-GH:thenewyorktimes:4750339005,xr,WebGL / WebXR / 3-D,full text,True,"…days a week. Responsibilities : Conceive, prototype, and test web and WebXR experiences for journalism. Conduct technical experiments across imme…"
-GH:thenewyorktimes:4750339005,illustrator,Adobe Illustrator,full text,True,"…ent in 3D modeling, optimization and animation Familiarity with Adobe Illustrator, Photoshop and After Effects and Figma An appetite for experimentatio…"
-GH:thenewyorktimes:4750339005,figma,Figma,full text,True,"…n Familiarity with Adobe Illustrator, Photoshop and After Effects and Figma An appetite for experimentation and prototyping Experience translatin…"
-GH:thenewyorktimes:4750339005,p_story,Data storytelling,full text,True,…ation for excellence in visual journalism. We have defined multimedia storytelling for the news industry and established ourselves as the clear leader.…
-GH:thenewyorktimes:4750339005,p_news,News graphics,full text,True,…the Role : The Times has an unparalleled reputation for excellence in visual journalism. We have defined multimedia storytelling for the news industry and es…
-GH:thenewyorktimes:4750339005,python,Python,full text,False,"…ion Pro, Meta Quest or similar HMDs WebXR experience Familiarity with Python and/or Javascript Experience with GLSL a plus Experience using machin…"
-GH:thenewyorktimes:4751531005,p_dash,Dashboard development,full text,True,…m and drive them into action Build and maintain centralized reporting dashboards and automated reports to expand access to data and analytics Write SQ…
-GH:thenewyorktimes:4751531005,p_autorep,Automated / recurring reporting,full text,True,…m into action Build and maintain centralized reporting dashboards and automated reports to expand access to data and analytics Write SQL to build pipelines a…
-GH:thenewyorktimes:4751531005,sql,SQL,full text,False,"…ds and automated reports to expand access to data and analytics Write SQL to build pipelines and analyze large datasets Run A/B tests, deliver…"
-GH:thenewyorktimes:4751531005,python,Python,full text,False,…s Proficiency in at least one additional scripting language like R or Python Experience with data visualization and presenting insights from data…
-GH:thenewyorktimes:4751531005,r,R,full text,False,…abases Proficiency in at least one additional scripting language like R or Python Experience with data visualization and presenting insights…
-NYC-P4-03,datawrapper,Datawrapper,recorded,True,
-NYC-P4-03,d3,D3.js,recorded,True,
-NYC-P4-03,python,Python,recorded,False,
-NYC-P4-03,p_info,Information design / infographics,recorded,True,
-NYC-P4-03,p_maps,Maps & cartography,recorded,True,
-NYC-P4-07,powerbi,Power BI,recorded,True,
-NYC-P4-07,dax,DAX / Power Query,recorded,False,
-NYC-P4-07,sql,SQL,recorded,False,
-NYC-P4-07,p_dash,Dashboard development,recorded excerpt,True,
-NYC-P4-08,webfront,JavaScript / HTML / CSS,recorded,True,
-NYC-P4-08,svelte,Svelte,recorded,True,
-NYC-P4-08,d3,D3.js,recorded,True,
-NYC-P4-08,p_info,Information design / infographics,recorded,True,
-NYC-P4-08,p_interactive,Interactive graphics,recorded excerpt,True,
-NYC-PR-01,powerbi,Power BI,recorded,True,
-NYC-PR-01,dax,DAX / Power Query,recorded,False,
-NYC-PR-01,sql,SQL,recorded,False,
-NYC-PR-01,excel,Excel,recorded,False,
-NYC-PR-01,p_dash,Dashboard development,recorded excerpt,True,
-NYC-PR-02,d3,D3.js,recorded,True,
-NYC-PR-02,react,React,recorded,True,
-NYC-PR-02,webfront,JavaScript / HTML / CSS,recorded,True,
-NYC-PR-02,looker,Looker,recorded,True,
-NYC-PR-02,tableau,Tableau,recorded,True,
-NYC-PR-02,sql,SQL,recorded,False,
-NYC-PR-02,python,Python,recorded,False,
-NYC-PR-02,p_dash,Dashboard development,recorded excerpt,True,
-SOC:772598:external,powerbi,Power BI,full text,True,"…nt, Word) for data analysis and reporting; experience with Tableau or Power BI is a plus. · Ability to collaborate with cross-functional teams, mana…"
-SOC:772598:external,tableau,Tableau,full text,True,"…l, PowerPoint, Word) for data analysis and reporting; experience with Tableau or Power BI is a plus. · Ability to collaborate with cross-functional…"
-SOC:772598:external,p_dash,Dashboard development,full text,True,"…alyst who will: · Develop and maintain the Chief People Officer (CPO) dashboard booklet on a monthly basis, producing data visualizations and workfor…"
-SOC:772598:external,excel,Excel,full text,False,"…kforce trends to leadership. · Proficiency in Microsoft Office Suite (Excel, PowerPoint, Word) for data analysis and reporting; experience with T…"
-SOC:793631:external,powerbi,Power BI,full text,True,…demic setting. • Experience using data visualization software such as PowerBI or Tableau. • Interest in public policy and a desire to tackle comple…
-SOC:793631:external,tableau,Tableau,full text,True,"…ng. • Experience using data visualization software such as PowerBI or Tableau. • Interest in public policy and a desire to tackle complex issues, i…"
-SOC:793631:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…• Proficiency with statistical software such as R or SAS, Python, or GIS in a professional or academic setting. • Experience using data visual…"
-SOC:793631:external,p_dash,Dashboard development,full text,True,…mination in support of project or initiative goals. • Create internal dashboards to monitor and track progress towards key Office performance indicato…
-SOC:793631:external,sql,SQL,full text,False,"…for data and statistics by querying the Office’s internal datasets in SQL Server and/Snowflake. • Collaborate with IT on infrastructure, tools,…"
-SOC:793631:external,python,Python,full text,False,"…ethodology. • Proficiency with statistical software such as R or SAS, Python, or GIS in a professional or academic setting. • Experience using dat…"
-SOC:793631:external,r,R,full text,False,"…litative methodology. • Proficiency with statistical software such as R or SAS, Python, or GIS in a professional or academic setting. • Exper…"
-SOC:793631:external,sas,SAS,full text,False,"…ive methodology. • Proficiency with statistical software such as R or SAS, Python, or GIS in a professional or academic setting. • Experience u…"
-SOC:795895:external,p_dash,Dashboard development,full text,True,"…lub and genomic data exchange working groups. Developing tools (e.g., dashboards) or strategies (e.g., Docker-based pipelines) to improve accessibilit…"
-SOC:795895:external,sql,SQL,full text,False,"…in R, Python, C, Java, or other programming languages. Experience in SQL. Experience in utilizing multi-core server resources, automating proc…"
-SOC:795895:external,python,Python,full text,False,"…ills in Linux command line and BASH shell scripting. Proficient in R, Python, C, Java, or other programming languages. Experience in SQL. Experien…"
-SOC:795895:external,r,R,full text,False,"…skills in Linux command line and BASH shell scripting. Proficient in R, Python, C, Java, or other programming languages. Experience in SQL.…"
-SOC:795916:external,powerbi,Power BI,full text,True,…ntain and update existing dashboards as needed using software such as Power BI; assist in developing new dashboards as needed. • Respond quickly and…
-SOC:795916:external,tableau,Tableau,full text,True,"…• Experience with data visualization tools such as Power BI, and /or Tableau. • Excellent written and oral communication skills. • Experience in q…"
-SOC:795916:external,p_dash,Dashboard development,full text,True,…hip and other non-technical audiences. • Maintain and update existing dashboards as needed using software such as Power BI; assist in developing new d…
-SOC:795916:external,sql,SQL,full text,False,"…e program metrics for operational and performance management. • Using SQL, SAS, or R to process, clean, and prepare data for analysis and repor…"
-SOC:795916:external,sas,SAS,full text,False,"…gram metrics for operational and performance management. • Using SQL, SAS, or R to process, clean, and prepare data for analysis and reporting;…"
-SOC:798346:external,powerbi,Power BI,full text,True,"…s to deliver insights to internal team members using software such as Power BI -Translate data into stories that resonate with senior staff, manager…"
-SOC:798346:external,tableau,Tableau,full text,True,…- Experience with data visualization software such as Power BI and/or Tableau - Strong familiarity with providing statistical support by participat…
-SOC:798346:external,p_dash,Dashboard development,full text,True,…rnal stakeholders Visualization & Storytelling - Develop and maintain dashboards to deliver insights to internal team members using software such as P…
-SOC:798346:external,p_interactive,Interactive graphics,full text,True,…drives fact-based decision making by developing intuitive static and interactive data graphics - Ability to relate complex trends in the data to larger policy issue…
-SOC:798346:external,p_maps,Maps & cartography,full text,True,"…ects - Mastery with presentation slides, data visualization software, maps, and memos. This includes leveraging visualization tools to present i…"
-SOC:798346:external,p_story,Data storytelling,full text,True,"…al will combine data analytics, advanced visualization, and strategic storytelling to translate complex data from Citi Bike and Shared E-Scooter program…"
-SOC:798346:external,sql,SQL,full text,False,"…querying, cleaning, and maintaining large relational databases using SQL - Experience with data visualization software such as Power BI and/or…"
-SOC:798346:external,python,Python,full text,False,"…Skills - Mastery with spreadsheets and at least one coding language (Python, R, etc.) for data manipulation - Experience in querying, cleaning, a…"
-SOC:798346:external,r,R,full text,False,"…- Mastery with spreadsheets and at least one coding language (Python, R, etc.) for data manipulation - Experience in querying, cleaning, and…"
-SOC:801175:external,powerbi,Power BI,full text,True,"…reporting and integration across various platforms such as Microsoft Power BI, SAS, ArcGIS, Datawarehouse, etc. 2. Collaborates with IT technical t…"
-SOC:801175:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…integration across various platforms such as Microsoft Power BI, SAS, ArcGIS, Datawarehouse, etc. 2. Collaborates with IT technical teams to under…"
-SOC:801175:external,p_spatial,Spatial analysis,full text,True,"…research, reporting & analytics, including policy impact forecasting, geospatial analytics, compliance reporting, and research collaborations. Under s…"
-SOC:801175:external,sql,SQL,full text,False,"…er BI) and software tools for big data and statistical analyses (e.g. SQL, R, Python, SAS, etc.) 2. Ability to work independently and in a team…"
-SOC:801175:external,python,Python,full text,False,"…nd software tools for big data and statistical analyses (e.g. SQL, R, Python, SAS, etc.) 2. Ability to work independently and in a team environmen…"
-SOC:801175:external,r,R,full text,False,"…) and software tools for big data and statistical analyses (e.g. SQL, R, Python, SAS, etc.) 2. Ability to work independently and in a team en…"
-SOC:801175:external,sas,SAS,full text,False,"…and integration across various platforms such as Microsoft Power BI, SAS, ArcGIS, Datawarehouse, etc. 2. Collaborates with IT technical teams…"
-SOC:801175:external,excel,Excel,full text,False,"…ns, and data sets for distribution 8. Proficiency in Microsoft Office—Excel, Outlook, PowerPoint, Access, and Word."
-SOC:804512:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…labeling and general navigation of geographic mapping tools, such as ArcGIS Desktop, are helpful but not required. • Serve as the liaison with th…"
-SOC:804512:external,p_maps,Maps & cartography,full text,True,"…ta, such as location, date and time, to create heat and point density maps to display investigative findings. An understanding of geocoding, sym…"
-SOC:804512:external,p_spatial,Spatial analysis,full text,True,"…h cell site mapping, perform call detail record analyses. • Work with geolocation data, such as location, date and time, to create heat and point densi…"
-SOC:804512:external,excel,Excel,full text,False,"…officers to build institutional relationships. • Strong knowledge of Excel, PowerPoint, and internet search and research capability. • Ability t…"
-SOC:805838:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,…d outreach to address stakeholder concerns and empower residents. The GIS Analyst supports field data collection for programs across the Divisi…
-SOC:805838:external,p_maps,Maps & cartography,full text,True,…ing building and maintaining tools such as ESRI’s Survey123 and Field Maps for inspectional staff in the Bureau of Food Safety and other bureaus…
-SOC:805838:external,p_spatial,Spatial analysis,full text,True,"…sis and Mapping: Use ArcGIS Online and ArcGIS Pro to support mapping, spatial analysis, and visualization needs across Division programs. • Automate GIS Wor…"
-SOC:805838:external,python,Python,full text,False,"…Pro, to support mapping and analysis needs. The GIS Analyst also uses Python and ArcPy to automate recurring GIS processes and improve the efficie…"
-SOC:805925:external,webfront,JavaScript / HTML / CSS,full text,True,"…with WordPress or similar CMS platforms and a basic understanding of HTML/CSS. • Strong layout, color theory, and typography skills for both st…"
-SOC:805925:external,illustrator,Adobe Illustrator,full text,True,"…ing. • Proficiency in Adobe Creative Suite, with a strong emphasis on Illustrator, Photoshop, InDesign, After Effects, and Premiere Pro. • Demonstrated…"
-SOC:805925:external,p_info,Information design / infographics,full text,True,"…Design: Design digital and print communications — including reports, infographics, social media graphics, event materials, and data visualizations. • M…"
-SOC:806317:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…cromobility Unit seeks to hire a highly motivated and detail-oriented GIS & Data Manager to support the management, analysis, and continuous im…"
-SOC:806317:external,p_dash,Dashboard development,full text,True,"…rk dataset. The candidate will perform GIS analysis and prepare maps, dashboards, reports, and data visualizations to support planning studies, projec…"
-SOC:806317:external,p_maps,Maps & cartography,full text,True,"…n and enhance spatial and tabular data, perform GIS analysis, develop maps and visualizations, and support data-driven planning, reporting, and…"
-SOC:806317:external,p_spatial,Spatial analysis,full text,True,"…environment. • Experience with ArcGIS Pro and other GIS software for spatial analysis, geodatabase management, cartography, and map production. • Knowledge…"
-SOC:806317:external,sql,SQL,full text,False,"…cy with Microsoft Office Suite; experience with Adobe Creative Suite, SQL, Python, or other data management and visualization tools is desirabl…"
-SOC:806317:external,python,Python,full text,False,"…th Microsoft Office Suite; experience with Adobe Creative Suite, SQL, Python, or other data management and visualization tools is desirable. • Str…"
-SOC:807026:external,powerbi,Power BI,full text,True,"…products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presentations, memo…"
-SOC:807026:external,p_dash,Dashboard development,full text,True,"…robust data visualization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professio…"
-SOC:807026:external,p_spatial,Spatial analysis,full text,True,"…pervise the creation of robust data visualization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software to…"
-SOC:807026:external,sql,SQL,full text,False,"…lization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presen…"
-SOC:807026:external,python,Python,full text,False,"…tasets. • You have experience delivering work products utilizing SQL, Python, R, and Power BI. • You have expert skills in MS Office Suite tools a…"
-SOC:807026:external,r,R,full text,False,"…ion products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presentat…"
-SOC:807048:external,powerbi,Power BI,full text,True,"…products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presentations, memo…"
-SOC:807048:external,p_dash,Dashboard development,full text,True,"…robust data visualization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professio…"
-SOC:807048:external,p_spatial,Spatial analysis,full text,True,"…reports, etc. • Develop robust data visualization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software to…"
-SOC:807048:external,sql,SQL,full text,False,"…lization products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presen…"
-SOC:807048:external,python,Python,full text,False,"…tasets. • You have experience delivering work products utilizing SQL, Python, R, and Power BI. • You have expert skills in MS Office Suite tools a…"
-SOC:807048:external,r,R,full text,False,"…ion products, including geospatial analysis and dashboards using SQL, R, Power BI, and other software tools. • Produce professional presentat…"
-SOC:808139:external,powerbi,Power BI,full text,True,"…and executive dashboards using tools like Tableau, Python (Dash), or Power BI. • Establish and monitor automated data validation scripts to proacti…"
-SOC:808139:external,tableau,Tableau,full text,True,"…ed scheduled data pipelines and executive dashboards using tools like Tableau, Python (Dash), or Power BI. • Establish and monitor automated data v…"
-SOC:808139:external,dash,Plotly Dash,full text,True,"…a pipelines and executive dashboards using tools like Tableau, Python (Dash), or Power BI. • Establish and monitor automated data validation scrip…"
-SOC:808139:external,p_dash,Dashboard development,full text,True,"…ligence Analyst to transform complex operational data into actionable dashboards, automated reporting pipelines, and strategic insights. Working at th…"
-SOC:808139:external,p_autorep,Automated / recurring reporting,full text,True,"…yst to transform complex operational data into actionable dashboards, automated reporting pipelines, and strategic insights. Working at the intersection of…"
-SOC:808139:external,sql,SQL,full text,False,"…igence & Automated Reporting: • Write, optimize, and maintain complex SQL queries across relational databases and centralized data warehouses t…"
-SOC:808139:external,python,Python,full text,False,"…led data pipelines and executive dashboards using tools like Tableau, Python (Dash), or Power BI. • Establish and monitor automated data validatio…"
-SOC:808430:external,tableau,Tableau,full text,True,"…and visualization skills and familiarity with programs such as Carto, Tableau, and ArcGIS. • Ability to work cooperatively within a team and to wor…"
-SOC:808430:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…apping and visualization skills and familiarity with programs such as Carto, Tableau, and ArcGIS. • Ability to work cooperatively within a team a…"
-SOC:808430:external,sql,SQL,full text,False,"…• Data analysis skills using Excel. • Experience with Python, R, and SQL for data analysis. • Mapping and visualization skills and familiarity…"
-SOC:808430:external,python,Python,full text,False,"…ication skills. • Data analysis skills using Excel. • Experience with Python, R, and SQL for data analysis. • Mapping and visualization skills and…"
-SOC:808430:external,r,R,full text,False,"…skills. • Data analysis skills using Excel. • Experience with Python, R, and SQL for data analysis. • Mapping and visualization skills and fa…"
-SOC:808430:external,excel,Excel,full text,False,"…g writing and oral communication skills. • Data analysis skills using Excel. • Experience with Python, R, and SQL for data analysis. • Mapping an…"
-SOC:809396:external,powerbi,Power BI,full text,True,"…torytelling. · Expertise in data visualization tools such as Tableau, Power BI, Datawrapper, R, Python, and SAS. · Strong understanding of data arch…"
-SOC:809396:external,tableau,Tableau,full text,True,"…oud infrastructure. · Create and maintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and mana…"
-SOC:809396:external,datawrapper,Datawrapper,full text,True,"…structure. · Create and maintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and manage partnership…"
-SOC:809396:external,p_dash,Dashboard development,full text,True,"…s into the organization’s cloud infrastructure. · Create and maintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Co…"
-SOC:809396:external,p_story,Data storytelling,full text,True,"…Developer, or in a related role focused on dashboard development and data storytelling. · Expertise in data visualization tools such as Tableau, Powe…"
-SOC:809396:external,p_ux,Interface / UX design,full text,True,"…understanding of data architecture, dashboard design principles, and user-centered design. · Hands-on experience with modern data engineering tools, including…"
-SOC:809396:external,sql,SQL,full text,False,"…ashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and manage partnerships with data providers. ·…"
-SOC:809396:external,python,Python,full text,False,"…te and maintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and manage partnerships with data…"
-SOC:809396:external,r,R,full text,False,"…reate and maintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and manage partnerships w…"
-SOC:809396:external,sas,SAS,full text,False,"…aintain dashboards using tools like Tableau, Data Wrapper, R, Python, SAS, and SQL. · Coordinate with IT and manage partnerships with data prov…"
-SOC:809731:external,powerbi,Power BI,full text,True,"…skills • Experience with data visualization software - e.g., Tableau, Power BI, ArcGIS • Experience working with large databases and/or information…"
-SOC:809731:external,tableau,Tableau,full text,True,"…analytic skills • Experience with data visualization software - e.g., Tableau, Power BI, ArcGIS • Experience working with large databases and/or in…"
-SOC:809731:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…xperience with data visualization software - e.g., Tableau, Power BI, ArcGIS • Experience working with large databases and/or information systems…"
-SOC:809731:external,sas,SAS,full text,False,…ed health publications • Supervise interns PREFERRED SKILLS: • Strong SAS and analytic skills • Experience with data visualization software - e…
-SOC:810186:external,tableau,Tableau,full text,True,"…l software • Experience with data visualization and dashboards (e.g., Tableau)and reporting of results for various audiences • Demonstrated analyti…"
-SOC:810186:external,p_dash,Dashboard development,full text,True,…lications for surveillance and research studies 7. Create reports and dashboards specifically for substance use surveillance data sources 8. Collabora…
-SOC:810186:external,r,R,full text,False,"…east 3 years)analyzing public health data in an applied setting using R, SAS, or similar statistical software • Experience with data visualiz…"
-SOC:810186:external,sas,SAS,full text,False,"…t 3 years)analyzing public health data in an applied setting using R, SAS, or similar statistical software • Experience with data visualization…"
-SOC:810216:external,powerbi,Power BI,full text,True,"…iented role: the candidate will work with the team’s tools, including Power BI, SQL Server, Azure, the Microsoft Power Platform, and Python, and wil…"
-SOC:810216:external,tableau,Tableau,full text,True,"…erience with data visualization and reporting tools such as Power BI, Tableau, or similar platforms, including building dashboards and recurring re…"
-SOC:810216:external,p_dash,Dashboard development,full text,True,…automation and data work. The selected candidate will help build the dashboards leadership relies on and the automated workflows that feed them acros…
-SOC:810216:external,p_autorep,Automated / recurring reporting,full text,True,"…ashboards, reports, and data visualizations using Power BI, including recurring and ad hoc reporting for agency staff and leadership. • Write and maintain SQL queries to…"
-SOC:810216:external,sql,SQL,full text,False,"…e: the candidate will work with the team’s tools, including Power BI, SQL Server, Azure, the Microsoft Power Platform, and Python, and will bui…"
-SOC:810216:external,python,Python,full text,False,"…luding Power BI, SQL Server, Azure, the Microsoft Power Platform, and Python, and will build depth in each over time. The position requires someon…"
-SOC:810221:external,powerbi,Power BI,full text,True,"…intain interactive dashboards, reports, and data visualizations using Power BI, Tableau, or similar tools, including recurring and ad hoc reporting…"
-SOC:810221:external,tableau,Tableau,full text,True,"…eractive dashboards, reports, and data visualizations using Power BI, Tableau, or similar tools, including recurring and ad hoc reporting for agenc…"
-SOC:810221:external,p_dash,Dashboard development,full text,True,…ata engineering and automation. The selected candidate will build the dashboards leadership relies on and the automated pipelines that feed them acros…
-SOC:810221:external,p_autorep,Automated / recurring reporting,full text,True,"…a visualizations using Power BI, Tableau, or similar tools, including recurring and ad hoc reporting for agency leadership. • Write and maintain SQL queries to extract, t…"
-SOC:810221:external,sql,SQL,full text,False,"…didate will combine strong technical skills in business intelligence, SQL, Python, and automation with excellent communication and interpersona…"
-SOC:810221:external,python,Python,full text,False,"…e will combine strong technical skills in business intelligence, SQL, Python, and automation with excellent communication and interpersonal skills…"
-SOC:810279:external,tableau,Tableau,full text,True,"…ite, and data visualization programs such as Carto, ArcGIS Online, or Tableau • Proficiency with Adobe Creative Suite and superior graphic design s…"
-SOC:810279:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…rvision • Excellent Excel and data analysis skills • Proficiency with ArcGIS mapping, geographic analysis, and reasoning • Experience creating dat…"
-SOC:810279:external,p_maps,Maps & cartography,full text,True,"…c, and oral presentations • Produce data visualizations and web-based story maps for internal briefings of senior staff and public-facing reports • De…"
-SOC:810279:external,sql,SQL,full text,False,"…ing policy • Knowledge of programming languages such as Python, R and SQL, relational database management system such as PostgreSQL, MySQL, or…"
-SOC:810279:external,python,Python,full text,False,"…oning and housing policy • Knowledge of programming languages such as Python, R and SQL, relational database management system such as PostgreSQL,…"
-SOC:810279:external,r,R,full text,False,"…d housing policy • Knowledge of programming languages such as Python, R and SQL, relational database management system such as PostgreSQL, My…"
-SOC:810279:external,excel,Excel,full text,False,"…mplete tasks in a timely fashion with minimal supervision • Excellent Excel and data analysis skills • Proficiency with ArcGIS mapping, geographi…"
-SOC:810293:external,illustrator,Adobe Illustrator,full text,True,"…results effectively • Experience with Adobe Creative Suite (Acrobat, Illustrator, and/or InDesign) a plus • Experience with CoStar or other real estat…"
-SOC:810293:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…rPoint) required • Experience with spatial analysis and mapping using ArcGIS or other geospatial tools (i.e. QGIS, Carto) required • Proficient an…"
-SOC:810293:external,p_spatial,Spatial analysis,full text,True,"…ncy in MS Office (Word, Excel, PowerPoint) required • Experience with spatial analysis and mapping using ArcGIS or other geospatial tools (i.e. QGIS, Carto)…"
-SOC:810293:external,excel,Excel,full text,False,"…aging, team-based work environment. • Proficiency in MS Office (Word, Excel, PowerPoint) required • Experience with spatial analysis and mapping…"
-SOC:810333:external,powerbi,Power BI,full text,True,"…rational Analysis: Develop and maintain dashboards and reports (e.g., Power BI, OBIEE) to track workload, productivity, staffing, and service outcom…"
-SOC:810333:external,ssrs,SSRS / OBIEE,full text,True,"…nalysis: Develop and maintain dashboards and reports (e.g., Power BI, OBIEE) to track workload, productivity, staffing, and service outcomes; use…"
-SOC:810333:external,p_dash,Dashboard development,full text,True,"…hared priorities. • Data & Operational Analysis: Develop and maintain dashboards and reports (e.g., Power BI, OBIEE) to track workload, productivity,…"
-SOC:810333:external,excel,Excel,full text,False,"…s. • Data Analysis & Visualization: Proficiency with Power BI, OBIEE, Excel, or similar tools; comfort turning data into clear, actionable insigh…"
-SOC:810408:external,powerbi,Power BI,full text,True,"…iciency in data analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user journey mapping tool…"
-SOC:810408:external,tableau,Tableau,full text,True,"…lls: Proficiency in data analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user journey map…"
-SOC:810408:external,sql,SQL,full text,False,"…l Skills: Proficiency in data analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user jo…"
-SOC:810408:external,python,Python,full text,False,"…a analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user journey mapping tools, and presen…"
-SOC:810408:external,r,R,full text,False,"…ata analysis and visualization tools (e.g., SQL, Tableau, PowerBI, or R/Python), project management software, user journey mapping tools, and…"
-SOC:811138:external,powerbi,Power BI,full text,True,"…nment. • Proficiency in data analysis and visualization tools such as Power BI, Tableau, Excel, SQL, ArcGIS, or comparable analytic platforms. • Exp…"
-SOC:811138:external,tableau,Tableau,full text,True,"…roficiency in data analysis and visualization tools such as Power BI, Tableau, Excel, SQL, ArcGIS, or comparable analytic platforms. • Experience c…"
-SOC:811138:external,gis,"GIS (ArcGIS, Carto, QGIS)",full text,True,"…alysis and visualization tools such as Power BI, Tableau, Excel, SQL, ArcGIS, or comparable analytic platforms. • Experience collecting, organizin…"
-SOC:811138:external,p_dash,Dashboard development,full text,True,"…ional security threats. • Develop, maintain, and enhance intelligence dashboards, data visualizations, and recurring reports to monitor key performanc…"
-SOC:811138:external,p_autorep,Automated / recurring reporting,full text,True,"…intain, and enhance intelligence dashboards, data visualizations, and recurring reports to monitor key performance indicators, investigative outcomes, contra…"
-SOC:811138:external,sql,SQL,full text,False,"…ta analysis and visualization tools such as Power BI, Tableau, Excel, SQL, ArcGIS, or comparable analytic platforms. • Experience collecting, o…"
-SOC:811138:external,excel,Excel,full text,False,"…y in data analysis and visualization tools such as Power BI, Tableau, Excel, SQL, ArcGIS, or comparable analytic platforms. • Experience collecti…"
-SOC:811217:external,powerbi,Power BI,full text,True,"…limited to the following: - Design, develop, and maintain interactive Power BI dashboards and other data visualization products. - Translate complex…"
-SOC:811217:external,p_dash,Dashboard development,full text,True,"…ransparency. The Data Visualization Analyst will develop and maintain dashboards, automated reports, and other data products that translate complex cr…"
-SOC:811217:external,p_story,Data storytelling,full text,True,"…entations for non-technical audiences. - Apply data visualization and storytelling principles to communicate trends, performance measures, and policy-re…"
-SOC:811217:external,p_autorep,Automated / recurring reporting,full text,True,"…The Data Visualization Analyst will develop and maintain dashboards, automated reports, and other data products that translate complex criminal justice data…"
-SOC:811217:external,sql,SQL,full text,False,"…products. - Query, clean, transform, validate, and analyze data using SQL, R, Stata, and related tools. - Develop and maintain automated and re…"
-SOC:811217:external,r,R,full text,False,"…cts. - Query, clean, transform, validate, and analyze data using SQL, R, Stata, and related tools. - Develop and maintain automated and repro…"
-SOC:811217:external,excel,Excel,full text,False,"…ted or reproducible reporting processes. - Proficiency with Microsoft Excel and PowerPoint. - Familiarity with research methods, descriptive stat…"
+record_id,skill_id,skill,evidence,source
+BUD-P4-01,s:p_info,Information design / infographics,recorded,recorded
+BUD-P4-01,s:p_interactive,Interactive graphics,recorded,recorded
+BUD-P4-01,s:flourish,Flourish,preferred,recorded (preferred)
+BUD-P4-01,s:datawrapper,Datawrapper,preferred,recorded (preferred)
+BUD-P4-01,s:tableau,Tableau,preferred,recorded (preferred)
+BUD-P4-02,s:powerbi,Power BI,recorded,recorded
+BUD-P4-02,s:qlik,Qlik,preferred,recorded (preferred)
+BUD-P4-03,s:powerbi,Power BI,recorded,recorded
+BUD-P4-03,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-P4-04,s:powerbi,Power BI,recorded,recorded
+BUD-P4-04,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-P4-05,s:powerbi,Power BI,recorded,recorded
+BUD-P4-05,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-P4-06,s:powerbi,Power BI,recorded,recorded
+BUD-P4-06,s:tableau,Tableau,recorded,recorded
+BUD-P4-06,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-P4-07,s:webfront,JavaScript / HTML / CSS,recorded,recorded
+BUD-P4-07,s:react,React,recorded,recorded
+BUD-P4-07,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-PR-01,s:powerbi,Power BI,recorded,recorded
+BUD-PR-01,s:p_dash,Dashboard development,recorded,recorded excerpt
+BUD-PR-02,s:powerbi,Power BI,recorded,recorded
+BUD-PR-02,s:tableau,Tableau,recorded,recorded
+BUD-PR-02,s:p_dash,Dashboard development,recorded,recorded excerpt
+GH:thenewyorktimes:4704062005,s:svelte,Svelte,text,full text
+GH:thenewyorktimes:4704062005,s:webfront,JavaScript / HTML / CSS,text,full text
+GH:thenewyorktimes:4704062005,s:p_dash,Dashboard development,text,full text
+GH:thenewyorktimes:4704062005,s:p_interactive,Interactive graphics,text,full text
+GH:thenewyorktimes:4704062005,s:p_maps,Maps & cartography,text,full text
+GH:thenewyorktimes:4704062005,s:p_story,Data storytelling,text,full text
+GH:thenewyorktimes:4704062005,s:p_info,Information design / infographics,text,full text
+GH:thenewyorktimes:4704062005,s:p_news,News graphics,text,full text
+GH:thenewyorktimes:4704062005,s:p_ux,Interface / UX design,text,full text
+GH:thenewyorktimes:4724759005,s:powerbi,Power BI,text,full text
+GH:thenewyorktimes:4724759005,s:tableau,Tableau,text,full text
+GH:thenewyorktimes:4724759005,s:p_dash,Dashboard development,text,full text
+GH:thenewyorktimes:4728037005,s:d3,D3.js,text,full text
+GH:thenewyorktimes:4728037005,s:webfront,JavaScript / HTML / CSS,text,full text
+GH:thenewyorktimes:4728037005,s:xr,WebGL / WebXR / 3-D,text,full text
+GH:thenewyorktimes:4728037005,s:illustrator,Adobe Illustrator,text,full text
+GH:thenewyorktimes:4728037005,s:figma,Figma,text,full text
+GH:thenewyorktimes:4728037005,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+GH:thenewyorktimes:4728037005,s:p_interactive,Interactive graphics,text,full text
+GH:thenewyorktimes:4728037005,s:p_maps,Maps & cartography,text,full text
+GH:thenewyorktimes:4728037005,s:p_story,Data storytelling,text,full text
+GH:thenewyorktimes:4728037005,s:p_info,Information design / infographics,text,full text
+GH:thenewyorktimes:4728037005,s:p_news,News graphics,text,full text
+GH:thenewyorktimes:4728037005,s:p_ux,Interface / UX design,text,full text
+GH:thenewyorktimes:4741427005,s:svelte,Svelte,text,full text
+GH:thenewyorktimes:4741427005,s:webfront,JavaScript / HTML / CSS,text,full text
+GH:thenewyorktimes:4741427005,s:illustrator,Adobe Illustrator,text,full text
+GH:thenewyorktimes:4741427005,s:figma,Figma,text,full text
+GH:thenewyorktimes:4741427005,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+GH:thenewyorktimes:4741427005,s:p_interactive,Interactive graphics,text,full text
+GH:thenewyorktimes:4741427005,s:p_maps,Maps & cartography,text,full text
+GH:thenewyorktimes:4741427005,s:p_story,Data storytelling,text,full text
+GH:thenewyorktimes:4741427005,s:p_info,Information design / infographics,text,full text
+GH:thenewyorktimes:4741427005,s:p_news,News graphics,text,full text
+GH:thenewyorktimes:4741427005,s:p_ux,Interface / UX design,text,full text
+GH:thenewyorktimes:4747522005,s:webfront,JavaScript / HTML / CSS,text,full text
+GH:thenewyorktimes:4747522005,s:xr,WebGL / WebXR / 3-D,text,full text
+GH:thenewyorktimes:4747522005,s:illustrator,Adobe Illustrator,text,full text
+GH:thenewyorktimes:4747522005,s:figma,Figma,text,full text
+GH:thenewyorktimes:4747522005,s:p_interactive,Interactive graphics,text,full text
+GH:thenewyorktimes:4747522005,s:p_maps,Maps & cartography,text,full text
+GH:thenewyorktimes:4747522005,s:p_story,Data storytelling,text,full text
+GH:thenewyorktimes:4747522005,s:p_info,Information design / infographics,text,full text
+GH:thenewyorktimes:4747522005,s:p_news,News graphics,text,full text
+GH:thenewyorktimes:4750339005,s:webfront,JavaScript / HTML / CSS,text,full text
+GH:thenewyorktimes:4750339005,s:xr,WebGL / WebXR / 3-D,text,full text
+GH:thenewyorktimes:4750339005,s:illustrator,Adobe Illustrator,text,full text
+GH:thenewyorktimes:4750339005,s:figma,Figma,text,full text
+GH:thenewyorktimes:4750339005,s:p_story,Data storytelling,text,full text
+GH:thenewyorktimes:4750339005,s:p_news,News graphics,text,full text
+GH:thenewyorktimes:4751531005,s:p_dash,Dashboard development,text,full text
+GH:thenewyorktimes:4751531005,s:p_autorep,Automated / recurring reporting,text,full text
+NYC-P4-03,s:datawrapper,Datawrapper,recorded,recorded
+NYC-P4-03,s:d3,D3.js,recorded,recorded
+NYC-P4-03,s:p_info,Information design / infographics,recorded,recorded
+NYC-P4-03,s:p_maps,Maps & cartography,recorded,recorded
+NYC-P4-07,s:powerbi,Power BI,recorded,recorded
+NYC-P4-07,s:p_dash,Dashboard development,recorded,recorded excerpt
+NYC-P4-08,s:webfront,JavaScript / HTML / CSS,recorded,recorded
+NYC-P4-08,s:svelte,Svelte,recorded,recorded
+NYC-P4-08,s:d3,D3.js,recorded,recorded
+NYC-P4-08,s:p_info,Information design / infographics,recorded,recorded
+NYC-P4-08,s:p_interactive,Interactive graphics,recorded,recorded excerpt
+NYC-PR-01,s:powerbi,Power BI,recorded,recorded
+NYC-PR-01,s:p_dash,Dashboard development,recorded,recorded excerpt
+NYC-PR-02,s:d3,D3.js,recorded,recorded
+NYC-PR-02,s:react,React,recorded,recorded
+NYC-PR-02,s:webfront,JavaScript / HTML / CSS,recorded,recorded
+NYC-PR-02,s:looker,Looker,recorded,recorded
+NYC-PR-02,s:tableau,Tableau,recorded,recorded
+NYC-PR-02,s:p_dash,Dashboard development,recorded,recorded excerpt
+SOC:772598:external,s:powerbi,Power BI,text,full text
+SOC:772598:external,s:tableau,Tableau,text,full text
+SOC:772598:external,s:p_dash,Dashboard development,text,full text
+SOC:793631:external,s:powerbi,Power BI,text,full text
+SOC:793631:external,s:tableau,Tableau,text,full text
+SOC:793631:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:793631:external,s:p_dash,Dashboard development,text,full text
+SOC:795895:external,s:p_dash,Dashboard development,text,full text
+SOC:795916:external,s:powerbi,Power BI,text,full text
+SOC:795916:external,s:tableau,Tableau,text,full text
+SOC:795916:external,s:p_dash,Dashboard development,text,full text
+SOC:798346:external,s:powerbi,Power BI,text,full text
+SOC:798346:external,s:tableau,Tableau,text,full text
+SOC:798346:external,s:p_dash,Dashboard development,text,full text
+SOC:798346:external,s:p_interactive,Interactive graphics,text,full text
+SOC:798346:external,s:p_maps,Maps & cartography,text,full text
+SOC:798346:external,s:p_story,Data storytelling,text,full text
+SOC:801175:external,s:powerbi,Power BI,text,full text
+SOC:801175:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:801175:external,s:p_spatial,Spatial analysis,text,full text
+SOC:804512:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:804512:external,s:p_maps,Maps & cartography,text,full text
+SOC:804512:external,s:p_spatial,Spatial analysis,text,full text
+SOC:805838:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:805838:external,s:p_maps,Maps & cartography,text,full text
+SOC:805838:external,s:p_spatial,Spatial analysis,text,full text
+SOC:805925:external,s:webfront,JavaScript / HTML / CSS,text,full text
+SOC:805925:external,s:illustrator,Adobe Illustrator,text,full text
+SOC:805925:external,s:p_info,Information design / infographics,text,full text
+SOC:806317:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:806317:external,s:p_dash,Dashboard development,text,full text
+SOC:806317:external,s:p_maps,Maps & cartography,text,full text
+SOC:806317:external,s:p_spatial,Spatial analysis,text,full text
+SOC:807026:external,s:powerbi,Power BI,text,full text
+SOC:807026:external,s:p_dash,Dashboard development,text,full text
+SOC:807026:external,s:p_spatial,Spatial analysis,text,full text
+SOC:807048:external,s:powerbi,Power BI,text,full text
+SOC:807048:external,s:p_dash,Dashboard development,text,full text
+SOC:807048:external,s:p_spatial,Spatial analysis,text,full text
+SOC:808139:external,s:powerbi,Power BI,text,full text
+SOC:808139:external,s:tableau,Tableau,text,full text
+SOC:808139:external,s:dash,Plotly Dash,text,full text
+SOC:808139:external,s:p_dash,Dashboard development,text,full text
+SOC:808139:external,s:p_autorep,Automated / recurring reporting,text,full text
+SOC:808430:external,s:tableau,Tableau,text,full text
+SOC:808430:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:809396:external,s:powerbi,Power BI,text,full text
+SOC:809396:external,s:tableau,Tableau,text,full text
+SOC:809396:external,s:datawrapper,Datawrapper,text,full text
+SOC:809396:external,s:p_dash,Dashboard development,text,full text
+SOC:809396:external,s:p_story,Data storytelling,text,full text
+SOC:809396:external,s:p_ux,Interface / UX design,text,full text
+SOC:809731:external,s:powerbi,Power BI,text,full text
+SOC:809731:external,s:tableau,Tableau,text,full text
+SOC:809731:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:810186:external,s:tableau,Tableau,text,full text
+SOC:810186:external,s:p_dash,Dashboard development,text,full text
+SOC:810216:external,s:powerbi,Power BI,text,full text
+SOC:810216:external,s:tableau,Tableau,text,full text
+SOC:810216:external,s:p_dash,Dashboard development,text,full text
+SOC:810216:external,s:p_autorep,Automated / recurring reporting,text,full text
+SOC:810221:external,s:powerbi,Power BI,text,full text
+SOC:810221:external,s:tableau,Tableau,text,full text
+SOC:810221:external,s:p_dash,Dashboard development,text,full text
+SOC:810221:external,s:p_autorep,Automated / recurring reporting,text,full text
+SOC:810279:external,s:tableau,Tableau,text,full text
+SOC:810279:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:810279:external,s:p_maps,Maps & cartography,text,full text
+SOC:810293:external,s:illustrator,Adobe Illustrator,text,full text
+SOC:810293:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:810293:external,s:p_spatial,Spatial analysis,text,full text
+SOC:810333:external,s:powerbi,Power BI,text,full text
+SOC:810333:external,s:ssrs,SSRS / OBIEE,text,full text
+SOC:810333:external,s:p_dash,Dashboard development,text,full text
+SOC:810408:external,s:powerbi,Power BI,text,full text
+SOC:810408:external,s:tableau,Tableau,text,full text
+SOC:811138:external,s:powerbi,Power BI,text,full text
+SOC:811138:external,s:tableau,Tableau,text,full text
+SOC:811138:external,s:gis,"GIS (ArcGIS, Carto, QGIS)",text,full text
+SOC:811138:external,s:p_dash,Dashboard development,text,full text
+SOC:811138:external,s:p_autorep,Automated / recurring reporting,text,full text
+SOC:811217:external,s:powerbi,Power BI,text,full text
+SOC:811217:external,s:p_dash,Dashboard development,text,full text
+SOC:811217:external,s:p_story,Data storytelling,text,full text
+SOC:811217:external,s:p_autorep,Automated / recurring reporting,text,full text
+GH:thenewyorktimes:4758720005,s:p_dash,Dashboard development,text,full text
