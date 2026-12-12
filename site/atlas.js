@@ -725,8 +725,7 @@ function closestSection(id) {
   else if (xi < 0) cs.append(el("p", "note", `No ${other} posting documents any of the same skills.`));
   else if (xi >= TOPK && !all.some(c => c.cross && strongTie(c))) { const t = byId.get(all[xi].shared[0]);
     cs.append(el("p", "note", `No ${other} posting shares more than one widely named skill with this one. The nearest shares only ${t.label} (named in ${t.df} postings), so it is not shown as a match.`)); }
-  const pbi = byId.get("s:powerbi");
-  cs.append(el("p", "note", `Ranked by skills in common, with rarer skills weighted more${pbi ? ` (Power BI is named in ${pbi.df} postings)` : ""}. Bold: named in ${word(RARE)} or fewer postings. Italic: recorded by hand. Small figure: postings naming the skill.`));
+  cs.append(el("p", "note", `Bold: named in ${word(RARE)} or fewer postings · italic: recorded by hand · small figure: postings naming the skill.`));
   if (all.length > top.length) {
     const d = el("details", "more"); d.append(el("summary", null, `All ${all.length} postings sharing a skill`));
     const u3 = el("ul", "conn"); all.forEach(c => { const li = jobLink(c.id, `${cityName(REC(c.id).city)} — shares ${c.shared.map(x => byId.get(x).label).join(", ")}`); if (!state.active.has(c.id)) li.classList.add("filtered-out"); u3.append(li); });
@@ -782,7 +781,7 @@ function jobCard(id) {
   else {
     const cw = el("div", "chips skills");
     for (const l of ls.slice().sort((a, b) => (a.ev === "text" ? 0 : 1) - (b.ev === "text" ? 0 : 1) || byId.get(a.t).label.localeCompare(byId.get(b.t).label))) cw.append(chip(l.t, { source: l.source, label: byId.get(l.t).label }));
-    sk.append(cw, el("p", "note", "Each skill is a line from this posting on the map. Solid chip and line: stated in the saved description; outlined chip, dotted line: recorded by hand. The count reflects documentation, not demand."));
+    sk.append(cw);
   }
   if (n) closestSection(id);
   // 6 — provenance
@@ -987,7 +986,7 @@ document.addEventListener("keydown", e => {
   kb.append(el("p", "credit", D.meta.credit || "Research, concept & visualization by Liza Panna Sas · 2026"));
   const CS = CX.summary || {}, PDs = CS.posting_dates || {}, GEOs = CS.geography || {}, COL = CS.collection || {};
   H("What this is");
-  kb.append(el("p", null, `A study of ${ST.jobs} job postings in Budapest and New York City whose work includes producing data visualizations: what kinds of roles they are, which visualization skills they document, how those skills connect otherwise different roles, and what the advertised salaries could cover. It is a collected sample — not a census of jobs, a live vacancy list, a measure of demand, a statistically representative comparison of the two cities, or a map of employers' offices.`));
+  kb.append(el("p", null, `A study of ${ST.jobs} job postings in Budapest and New York City whose work includes producing data visualizations: what kinds of roles they are, which visualization skills they document, how those skills connect otherwise different roles, and what the advertised salaries could cover. It is a collected sample — not a census of jobs, a live vacancy list, a measure of demand or a representative comparison of the two cities.`));
   H("The sample");
   kb.append(el("p", null, `Each mark is one unique job advertisement that meets the inclusion rule below; duplicates were merged. New York ${ST.nyc}: ${ST.gov} City of New York agency jobs, ${ST.nyt} at The New York Times and ${ST.nyc - ST.gov - ST.nyt} at other private employers. Budapest ${ST.bud}: all private employers. Core ${ST.core}, related ${ST.related}.`));
   H("When");
@@ -997,7 +996,6 @@ document.addEventListener("keydown", e => {
   H("Where");
   const bf = GEOs.borough_from_address || {};
   kb.append(el("p", null, `Every posting is for a job in Budapest or in New York City's five boroughs; postings outside them, including New York's suburbs, were left out. A New York borough is shown only when the posting gives a street address (Manhattan ${bf.Manhattan || 0}, Queens ${bf.Queens || 0}, Bronx ${bf.Bronx || 0}); ${GEOs.nyc_borough_not_stated || 0} state only "New York" or a headquarters, and ${word(GEOs.nyc_unresolved || 0)} address is left unresolved. An employer's headquarters is not taken as the place of work. Budapest postings give the city but not a district. Hybrid or on-site arrangements are noted where the advertisement states them.`));
-  kb.append(el("p", null, "The network is not a map: positions come from shared skills, and nothing on it stands for a physical location."));
   H("Reading the network"); kb.append(grid);
   if (!RM.matches) { const p = el("p", "build"), b = el("button", "txtbtn sm", "Show how the network is built"); b.type = "button";
     b.addEventListener("click", () => { toggleKey(false); motionIntro(); }); p.append(b, " · about 2 seconds; any click or key stops it"); kb.append(p); }
@@ -1007,17 +1005,16 @@ document.addEventListener("keydown", e => {
     const g = v.append("g").attr("transform", "translate(38,22)"), r = 13, st = Math.PI / 2;
     for (let i = 0; i < 4; i++) g.append("path").attr("d", arc({ innerRadius: r * .34, outerRadius: r, startAngle: i * st + .08, endAngle: (i + 1) * st - .08 })).attr("fill", i === 3 ? "url(#hC)" : VERM).attr("stroke", i === 3 ? VERM : "none").attr("stroke-width", .6);
     g.append("circle").attr("r", r + 1.6).attr("fill", "none").attr("stroke", VERM); }), "A posting.",
-    "Seen whole: deep = visualization is the job (core); pale with a rim = one of its duties (related); ink centre = Budapest. Zoom in and each posting opens into petals, one per documented skill, turned toward it: solid = stated in the saved job description, hatched = recorded by hand. Broken rim: open status not confirmed when collected. Ring centre: New York City agency. Postings are drawn the same size; the size option under Using it can scale them by documented skills.");
+    "Deep = core · pale with a rim = related · ink centre = Budapest · ring centre = NYC agency · broken rim = open status not confirmed. Zoomed in: one petal per skill — solid = stated in the saved description, hatched = recorded by hand.");
   row(s(56, 40, v => { const g = v.append("g").attr("transform", "translate(28,20)"), r = 9; g.append("circle").attr("r", r).attr("fill", PAPER2).attr("stroke", INK).attr("stroke-width", .7); g.append("circle").attr("r", 1.25).attr("fill", INK);
     for (let i = 0; i < 10; i++) { const th = -Math.PI / 2 + i / 10 * 2 * Math.PI, f = i < 7; g.append("line").attr("x1", (r + 1) * Math.cos(th)).attr("y1", (r + 1) * Math.sin(th)).attr("x2", (r + (f ? 4.5 : 3.6)) * Math.cos(th)).attr("y2", (r + (f ? 4.5 : 3.6)) * Math.sin(th)).attr("stroke", INK).attr("stroke-width", f ? .9 : .6).attr("stroke-dasharray", f ? null : ".7 .7"); } }),
-    "A skill.", "A visualization skill or activity, with one tick per posting that documents it (broken tick: recorded list). Open a skill to see how many postings name it — in the whole sample and among the postings shown — and which they are.");
+    "A skill.", "One tick per posting that documents it (broken tick: recorded list). Open it for the postings that name it.");
   row(s(56, 28, v => { v.append("path").attr("d", "M4,10L52,7L52,10.6Z").attr("fill", "#7E2433").attr("fill-opacity", .75); v.append("line").attr("x1", 4).attr("x2", 52).attr("y1", 21).attr("y2", 21).attr("stroke", "#7E2433").attr("stroke-width", 1.3).attr("stroke-linecap", "round").attr("stroke-dasharray", "0.01 3.4"); }),
-    "A link.", `One documented mention: ${ST.text} in a saved job description (tapered strand), ${ST.rec} recorded by hand from skill lists or excerpts (dotted line). Lines are bundled for legibility, so only their two ends carry meaning; none were added or removed.`);
+    "A link.", `One documented mention: ${ST.text} from saved descriptions (tapered), ${ST.rec} recorded by hand (dotted). Lines are bundled; only their ends carry meaning.`);
   H("Position");
   kb.append(el("p", null, "Positions come from the links alone (a spectral embedding of the job–skill graph): postings that document similar skills sit together. City, employer and role type play no part. The shape is turned and marks nudged apart for legibility, and filters never move anything. One posting added during validation is placed beside its only skill."));
   H("Closest roles");
   kb.append(el("p", null, `When you open a posting, the ${word(TOPK)} postings with the most documented skills in common are listed first and stay lit on the map, with faint lines through the skills they share. Each shared skill is weighted by how rare it is in the sample (a skill named in 3 postings counts for far more than one named in ${(byId.get("s:powerbi") || { df: 26 }).df}); the score is the overlap of the two weighted skill sets, from 0 to 1 (1 = exactly the same skills). Ties list other-city and other-role-type postings first. It measures documented overlap only — not salary, seniority or the whole job — and inherits the documentation gap between the cities.`));
-  kb.append(el("p", null, `When a posting is opened, its own lines are drawn out to its skills first; the closest roles are then reached along the skills they share, closest first. A role that shares only one widely named skill (named in more than ${word(RARE)} postings) appears without a travelling line, and is never offered as the match in the other city. Opening a skill draws its lines out to every posting that mentions it; nearer postings are reached first only because their lines are shorter. The order never stands for time.`));
   H("Inclusion rule");
   kb.append(el("p", null, "A posting is included only when its responsibilities show the person creating, designing, developing or being responsible for producing data visualizations — charts, maps, dashboards, graphics, or interactive and immersive work built from data. Using dashboards, interpreting data or knowing a visualization tool is not enough, and a job title alone never qualifies a posting."));
   kb.append(el("p", null, `Every included posting has such a duty; the level says how central it is. Core (${ST.core}): central to the role — named as the work in the title, or the lead duty, the role summary or several duties. Related (${ST.related}): a secondary responsibility within a broader profession.`));
@@ -1027,14 +1024,15 @@ document.addEventListener("keydown", e => {
   kb.append(el("p", null, `New York: ${ST.gov} of the ${ST.nyc} postings are City of New York agency jobs from the city's jobs listings, ${ST.nyt} are at The New York Times and ${ST.nyc - ST.gov - ST.nyt} are at other employers; ${ST.nycPreserved} have their full description saved. Budapest: ${ST.bud} postings from ${word(ST.budChannels)} job boards and employer sites, all recorded by hand; no description was saved. Because the cities were collected and documented differently, their counts and skill totals cannot be compared as job markets.`));
   H("Pay & living costs");
   { const pp = el("p"), pb = el("button", "txtbtn sm", "Pay & living costs"); pb.type = "button"; pb.addEventListener("click", () => togglePay(true));
-    pp.append(`${ST.payN} of the ${ST.jobs} postings state a salary, all of them in New York: ${ST.payGov} City of New York listings and ${ST.payNyt} New York Times postings. None of the Budapest postings does in the material that was preserved, so the sample cannot compare pay between the cities. Taxes and living costs are estimated from cited 2026 sources, kept separate from the job records. Details and the full method: `, pb, "."); kb.append(pp); }
+    pp.append(`Salaries are stated only in New York postings (${ST.payN} of ${ST.jobs}), so pay is not compared between the cities. Details and method: `, pb); kb.append(pp); }
   H("How the sample was built and checked");
   kb.append(el("p", null, `Advertisements were recorded on ${ST.day || "25 November 2026"}, and duplicates were merged. Every included posting was checked against the rule above using the evidence shown in its record: a duty quoted from the saved description or, where the page was not saved, the excerpt recorded at collection. Postings whose only evidence was a requirement, an ambiguous phrase, or a page that was never saved were left out of the atlas.${ST.decided ? ` ${cap(word(ST.decided))} classification${ST.decided > 1 ? "s were" : " was"} decided by the researcher.` : ""}`));
   kb.append(el("p", null, "Computational tools, including an AI assistant, were used under the researcher's direction to collect and process the advertisements, propose and check classifications, and build this site. The research question, the comparison, the inclusion rule and the final editorial decisions are the researcher's."));
-  kb.append(el("p", null, "Limits: the two cities were collected through different channels and documented differently (full descriptions in New York, hand-recorded excerpts in Budapest), and New York is dominated by two employers. The counts are what could be found and documented — not the size of either job market, the demand for any skill, or a ranking of the cities."));
+  kb.append(el("p", null, "Limits: the two cities were collected through different channels and documented differently (full descriptions in New York, hand-recorded excerpts in Budapest), and New York is dominated by two employers."));
   H("Using it");
-  const p = el("p"); p.append("Scroll, pinch or ", el("kbd", null, "+"), " ", el("kbd", null, "−"), " to zoom; drag to pan; ", el("kbd", null, "0"), " fits the view; the thumbnail in the bar shows where you are (click it to jump). Hover to name a posting and light its closest roles; click a posting or skill for its evidence. Show filters are pick-one; choose an option again to return to all. ", el("kbd", null, "/"), " search · ", el("kbd", null, "Tab"), " moves between nodes · ", el("kbd", null, "Enter"), " opens · ", el("kbd", null, "Esc"), " closes. Labels follow the zoom: major skills first, then smaller skills, then — around a selection — the titles of its closest roles.");
-  kb.append(p);
+  const p = el("p"); p.append("Scroll, pinch or ", el("kbd", null, "+"), " ", el("kbd", null, "−"), " to zoom; drag to pan; ", el("kbd", null, "0"), " fits the view. Click a posting or skill for its evidence; filters are pick-one.");
+  const p2 = el("p"); p2.append("Keys: ", el("kbd", null, "/"), " search · ", el("kbd", null, "Tab"), " moves between nodes · ", el("kbd", null, "Enter"), " opens · ", el("kbd", null, "Esc"), " closes.");
+  kb.append(p, p2);
   const disp = el("p"); disp.append("Posting size: ");
   for (const [v, t] of [["uniform", "all the same"], ["documented", "by documented skills"]]) { const b = el("button", "txtbtn sm" + (v === state.size ? " on" : ""), t); b.type = "button"; b.dataset.size = v; b.setAttribute("aria-pressed", String(v === state.size)); b.addEventListener("click", () => setSize(v)); disp.append(b, v === "uniform" ? " · " : ""); }
   disp.append(el("span", "note", " — sizing by documented skills shows how fully a posting was documented, not how much it demands."));
@@ -1073,7 +1071,10 @@ document.addEventListener("keydown", e => {
 // Taxes and living costs are estimates from cited 2026 sources (research/context/inputs), in local currency, per month.
 // The formulas match research/context/build_context.py; tests compare the two.
 const TX = CX.tax || null, COSTS = CX.costs || {}, BOROS = CX.boroughs || [];
-const usd = v => "$" + Math.round(v).toLocaleString("en-US");
+const usd = v => { const r = Math.round(v); return (r < 0 ? "−" : "") + "$" + Math.abs(r).toLocaleString("en-US"); };   // −$140, true minus sign
+const usdSpan = (a, b) => `${usd(a)}${Math.round(a) < 0 || Math.round(b) < 0 ? " to " : "–"}${usd(b)}`;               // en dash only when both ends are positive
+// a monthly remainder range in words: negative ends are a shortfall, never a negative "remains"
+const leftSpan = (a, b) => Math.round(b) < 0 ? `about ${usd(-a)} to ${usd(-b)} a month short` : Math.round(a) < 0 ? `from about ${usd(-a)} a month short to ${usd(b)} a month left` : `about ${usd(a)}–${usd(b)} a month remains`;
 const usdX = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });   // advertised figures, cents kept
 const huf = v => Math.round(v).toLocaleString("en-US").replace(/,/g, " ") + " Ft";
 const money = (v, cur) => cur === "HUF" ? huf(v) : usd(v);
@@ -1133,7 +1134,7 @@ function payReadout(r, ctx) {
   for (const c of r.missing) row("miss", c.l, "not costed", "", c.k === "housing" ? "No 2026 Budapest source for a shared flat" : c.k === "healthcare" ? "Public insurance is paid through the 18.5% contribution; out-of-pocket costs not costed" : "No 2026 Budapest source located");
   out.append(ul);
   const res = el("p", "presult");
-  if (r.left < 0) res.append(el("b", null, `The costed essentials exceed take-home pay by ${money(-r.left, r.cur)} a month.`));
+  if (r.left < 0) res.append(el("b", null, `About ${money(-r.left, r.cur)} a month short after ${r.missing.length ? r.costed.map(c => c.l.toLowerCase()).join(" and ") : "these essentials"}`), r.missing.length ? ` — before ${listAnd(r.missing.filter(m => m.k !== "housing").map(m => m.l.toLowerCase()))}, which are not costed.` : ".");
   else if (r.missing.length) res.append(el("b", null, `About ${money(r.left, r.cur)} a month remains after ${r.costed.map(c => c.l.toLowerCase()).join(" and ")}`), ` — ${pct(r.left / r.net)} of take-home, before ${listAnd(r.missing.filter(m => m.k !== "housing").map(m => m.l.toLowerCase()))}, which are not costed.`);
   else res.append(el("b", null, `About ${money(r.left, r.cur)} a month remains after these essentials`), ` — ${pct(r.left / r.net)} of take-home. Not savings: it must also cover everything outside the basket.`);
   out.append(res);
@@ -1168,7 +1169,7 @@ function advertisedWidget(id) {
     const g = st.point === "min" ? P.annual_min : st.point === "max" ? P.annual_max : (P.annual_min + P.annual_max) / 2;
     const r = afford("NYC", g, st.area, st.housing), lo = afford("NYC", P.annual_min, st.area, st.housing), hi = afford("NYC", P.annual_max, st.area, st.housing);
     outBox.textContent = "";
-    outBox.append(payReadout(r, { kind: "A", housing: st.housing, range: P.annual_min !== P.annual_max ? `Across the advertised range (${usdX(P.annual_min)}–${usdX(P.annual_max)} a year): about ${usd(lo.left)}–${usd(hi.left)} a month remains. The range does not say what a successful applicant would be paid.` : null }));
+    outBox.append(payReadout(r, { kind: "A", housing: st.housing, range: P.annual_min !== P.annual_max ? `Across the advertised range (${usdX(P.annual_min)}–${usdX(P.annual_max)} a year): ${leftSpan(lo.left, hi.left)}. The range does not say what a successful applicant would be paid.` : null }));
   };
   const pts = [["min", "Minimum"], ...(P.annual_min !== P.annual_max ? [["mid", "Midpoint"], ["max", "Maximum"]] : [])];
   box.append(el("p", "note", `Where the person lives need not be where the job is. ${fixedBoro ? `Set to the job's borough (${st.area}); change it below.` : "The posting gives no borough, so this starts with Brooklyn, the most populous borough; change it below."}`));
@@ -1246,21 +1247,21 @@ function payView(city) {
     const tr = el("span", "ptrack"), bar = el("i", "rng" + (P.annual_min === P.annual_max ? " one" : "")); bar.style.left = sx2(P.annual_min); bar.style.width = P.annual_min === P.annual_max ? "" : (100 * (P.annual_max - P.annual_min) / (X1 - X0)).toFixed(2) + "%";
     bar.title = ""; tr.append(bar); tr.setAttribute("aria-label", `${usdX(P.annual_min)}${P.annual_min !== P.annual_max ? ` to ${usdX(P.annual_max)}` : ""} a year`);
     const a = defaultBorough(id), lo = afford("NYC", P.annual_min, a, "alone"), hi = afford("NYC", P.annual_max, a, "alone");
-    row.append(t, tr, el("span", "pr", P.annual_min === P.annual_max ? usd(lo.left) : `${usd(lo.left)}–${usd(hi.left)}`)); chart.append(row);
+    row.append(t, tr, el("span", "pr", P.annual_min === P.annual_max ? usd(lo.left) : usdSpan(lo.left, hi.left))); chart.append(row);
   }
   pb.append(chart);
-  pb.append(el("p", "note", "¹ Estimated monthly amount left after taxes and the costed essentials, living alone in a studio in the job's borough (Brooklyn where the posting gives none), from the lowest to the highest advertised figure. Open a job for other housing and borough choices."));
+  pb.append(el("p", "note", "¹ Estimated monthly amount left after taxes and the costed essentials, living alone in a studio in the job's borough (Brooklyn where the posting gives none), from the lowest to the highest advertised figure. Open a job for other housing and borough choices. A minus sign means the essentials cost more than the take-home pay."));
   const odd = jobsN.map(n => n.id).filter(id => hasPay(id) && CR(id).pay.normalized !== "yes");
   if (odd.length) { const ul = el("ul", "conn"); for (const id of odd) { const P = CR(id).pay; ul.append(jobLink(id, `${usdX(P.min)}${P.min !== P.max ? `–${usdX(P.max)}` : ""} ${P.period === "hour" ? "an hour" : "a year"} · ${P.normalization_note}`)); } pb.append(el("p", "note", "Advertised but not converted to a yearly salary:"), ul); }
   // C · scenario
   H3("Try a salary");
   pb.append(scenarioWidget(city));
-  // method
-  H3("How it is estimated");
-  pb.append(el("p", null, "Monthly take-home pay, minus a small basket of local essentials, leaves what remains. Each city is costed in its own currency from its own sources; the exchange rate is shown only for reference."));
-  pb.append(el("p", null, `New York: taxes for 2026 — federal (IRS Rev. Proc. 2025-32), Social Security and Medicare, New York State (the State's 2026 withholding schedule) and New York City resident tax, plus Paid Family Leave and disability contributions. Essentials from the MIT Living Wage Calculator 2026 for one adult in the chosen borough: housing at HUD's 40th-percentile rent for a studio (or half of a 2-bedroom when sharing), which includes utilities; food, healthcare, phone & internet and other essentials as MIT costs them. Transit is the MTA's $35 weekly fare cap. MIT's entertainment and education costs are left out.`));
-  pb.append(el("p", null, `Budapest: 15% personal income tax and an 18.5% social-security contribution, with no allowances. Rent is ingatlan.com's median asking rent for Budapest in early November 2026 (all flat sizes and districts); transit is the BKK monthly pass (8 950 Ft). No 2026 Budapest source was found for food, utilities, phone & internet or other essentials, or for sharing a flat, so these are shown as not costed rather than guessed. Healthcare is financed through the contribution already deducted.`));
-  pb.append(el("p", "note", "These are estimates for a stated scenario, not guarantees: actual pay, rent, benefits and spending vary, the two rent benchmarks are defined differently (a 40th-percentile rent including utilities in New York, a median asking rent in Budapest), and equal amounts left over would not mean the same quality of life. No external salary benchmark is used, and no salary is estimated for a posting that did not state one. Sources and formulas: research/context/ in the project."));
+  // method, collapsed like the "Taxes and sources" details
+  const md = el("details", "ptax"); md.append(el("summary", null, "How it is estimated · sources")); pb.append(md);
+  md.append(el("p", null, "Monthly take-home pay, minus a small basket of local essentials, leaves what remains. Each city is costed in its own currency from its own sources; the exchange rate is shown only for reference."));
+  md.append(el("p", null, `New York: taxes for 2026 — federal (IRS Rev. Proc. 2025-32), Social Security and Medicare, New York State (the State's 2026 withholding schedule) and New York City resident tax, plus Paid Family Leave and disability contributions. Essentials from the MIT Living Wage Calculator 2026 for one adult in the chosen borough: housing at HUD's 40th-percentile rent for a studio (or half of a 2-bedroom when sharing), which includes utilities; food, healthcare, phone & internet and other essentials as MIT costs them. Transit is the MTA's $35 weekly fare cap. MIT's entertainment and education costs are left out.`));
+  md.append(el("p", null, `Budapest: 15% personal income tax and an 18.5% social-security contribution, with no allowances. Rent is ingatlan.com's median asking rent for Budapest in early November 2026 (all flat sizes and districts); transit is the BKK monthly pass (8 950 Ft). No 2026 Budapest source was found for food, utilities, phone & internet or other essentials, or for sharing a flat, so these are shown as not costed rather than guessed. Healthcare is financed through the contribution already deducted.`));
+  md.append(el("p", "note", "These are estimates for a stated scenario, not guarantees: actual pay, rent, benefits and spending vary, the two rent benchmarks are defined differently (a 40th-percentile rent including utilities in New York, a median asking rent in Budapest), and equal amounts left over would not mean the same quality of life. No external salary benchmark is used, and no salary is estimated for a posting that did not state one."));
 }
 function togglePay(open, o = {}) {
   const p = $("#pay");
